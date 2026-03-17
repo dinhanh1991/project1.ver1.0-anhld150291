@@ -1,64 +1,48 @@
-Example plain HTML site using GitLab Pages.
+# I. Tên Project: [Tên Dự Án Của Bạn]
 
-Learn more about GitLab Pages at https://pages.gitlab.io and the official
-documentation https://docs.gitlab.com/ce/user/project/pages/.
+## II. Giới thiệu
+> **Thông tin môn học**
+> - **Môn học:** [Tên môn học]
+> - **Học kỳ:** [HK/Năm]
+
+Mục tiêu của dự án là xây dựng **[mô tả ngắn gọn sản phẩm]**.
 
 ---
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+## III. Bài toán & Giải pháp
+* **Bài toán:** Mô tả ngắn gọn vấn đề cần giải quyết.
+* **Giải pháp:** Hướng tiếp cận chính của nhóm.
 
-- [GitLab CI](#gitlab-ci)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
+---
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+## IV. Chức năng chính
+- [x] **Chức năng 1:** Mô tả ngắn gọn.
+- [x] **Chức năng 2:** Mô tả ngắn gọn.
+- [ ] **Chức năng 3:** (Đang hoàn thiện).
 
-## GitLab CI
+---
 
-This project's static Pages are built by [GitLab CI][ci], following the steps
-defined in [`.gitlab-ci.yml`](.gitlab-ci.yml):
+## V. Công nghệ & Công cụ
+| Thành phần | Chi tiết |
+| :--- | :--- |
+| **Ngôn ngữ** | [Tên ngôn ngữ] |
+| **Framework / Library** | [Tên Framework] |
+| **Cơ sở dữ liệu** | [Tên DB] |
+| **Quản lý mã nguồn** | GitLab |
 
-```
-image: busybox
+---
 
-pages:
-  stage: deploy
-  script:
-  - echo 'Nothing to do...'
-  artifacts:
-    paths:
-    - public
-    expire_in: 1 day
-  rules:
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-```
+## VI. Kết quả đạt được
+* **Hoàn thành các chức năng chính:** Đã thực hiện xong các yêu cầu cốt lõi.
+* **Áp dụng kiến thức:** Vận dụng tốt kiến thức về [Tên kiến thức] vào thực tế.
+* **Ảnh sản phẩm:**
 
-The above example expects to put all your HTML files in the `public/` directory.
+![Đây là ảnh demo](San-pham-phan-mem.jpg) 
 
-## GitLab User or Group Pages
+---
 
-To use this project as your user/group website, you will need one additional
-step: just rename your project to `namespace.gitlab.io`, where `namespace` is
-your `username` or `groupname`. This can be done by navigating to your
-project's **Settings**.
-
-Read more about [user/group Pages][userpages] and [project Pages][projpages].
-
-## Did you fork this project?
-
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
-
-## Troubleshooting
-
-1. CSS is missing! That means that you have wrongly set up the CSS URL in your
-   HTML files. Have a look at the [index.html] for an example.
-
-[ci]: https://about.gitlab.com/gitlab-ci/
-[index.html]: https://gitlab.com/pages/plain-html/blob/master/public/index.html
-[userpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#user-or-group-pages
-[projpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#project-pages
+## VII. Người thực hiện
+| Họ tên | Vai trò |
+| :--- | :--- |
+| [Nguyễn Văn A] | [Nhóm trưởng / Backend] |
+| [Trần Thị B] | [Frontend / UI Design] |
