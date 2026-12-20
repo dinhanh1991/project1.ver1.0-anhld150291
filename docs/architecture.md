@@ -1,99 +1,99 @@
-# 1Pizza 365 — Software Architecture
+# 1Pizza 365 — Kiến trúc phần mềm
 
-- **Document:** Software Architecture
-- **Version:** 1.0
-- **Status:** Baseline for Phase 1
-- **Architecture style:** Lightweight layered architecture with vanilla JavaScript ES modules
-- **Related document:** [Requirements](./requirements.md)
+- **Tài liệu:** Kiến trúc phần mềm
+- **Phiên bản:** 1.0
+- **Trạng thái:** Đường cơ sở cho Giai đoạn 1
+- **Phong cách kiến trúc:** Kiến trúc phân lớp tinh gọn với JavaScript thuần và ES Modules
+- **Tài liệu liên quan:** [Đặc tả yêu cầu](./requirements.md)
 
-## 1. Architecture Goals
+## 1. Mục tiêu kiến trúc
 
-1. Keep presentation, business rules, and persistence responsibilities separate.
-2. Make business logic testable without depending on the DOM or LocalStorage.
-3. Allow persistence to evolve from LocalStorage to a remote API/Supabase implementation with minimal impact on business services.
-4. Keep the codebase understandable for a small project and a single developer.
-5. Apply SOLID, DRY, and design patterns only where they solve a demonstrated design problem.
+1. Tách biệt trách nhiệm trình bày, quy tắc nghiệp vụ và lưu trữ dữ liệu.
+2. Giúp kiểm thử logic nghiệp vụ mà không phụ thuộc vào DOM hoặc LocalStorage.
+3. Cho phép chuyển từ LocalStorage sang API từ xa/Supabase với tác động tối thiểu đến các dịch vụ nghiệp vụ.
+4. Giữ mã nguồn dễ hiểu, phù hợp với dự án quy mô nhỏ và một người phát triển.
+5. Chỉ áp dụng SOLID, DRY và các mẫu thiết kế khi chúng giải quyết một vấn đề thiết kế thực tế.
 
-This is a lightweight architecture, not an attempt to reproduce the full complexity of a large enterprise framework.
+Đây là kiến trúc tinh gọn, không nhằm tái tạo sự phức tạp của một framework doanh nghiệp lớn.
 
-## 2. Technology and Runtime
+## 2. Công nghệ và môi trường thực thi
 
-- HTML5 semantic markup.
-- CSS3 using custom properties, Flexbox, and Grid.
-- Vanilla JavaScript using native ES modules.
-- Browser LocalStorage for Phase 1 cart persistence.
-- Supabase is deferred to Phase 2.
-- The website source remains under `public/`.
+- HTML5 với các thẻ ngữ nghĩa.
+- CSS3 sử dụng custom properties, Flexbox và Grid.
+- JavaScript thuần với ES Modules gốc của trình duyệt.
+- LocalStorage của trình duyệt để lưu giỏ hàng trong Giai đoạn 1.
+- Supabase được để dành cho Giai đoạn 2.
+- Mã nguồn website tiếp tục nằm trong thư mục `public/`.
 
-JavaScript modules are loaded with `type="module"`. Avoid introducing a build system unless a concrete requirement justifies it.
+Các module JavaScript được nạp bằng `type="module"`. Không đưa thêm hệ thống build nếu chưa có yêu cầu cụ thể chứng minh sự cần thiết.
 
-## 3. Logical Layers
+## 3. Các tầng logic
 
-### 3.1 Presentation layer
+### 3.1. Tầng trình bày
 
-**Location:** `components/` and page-level UI modules.
+**Vị trí:** `components/` và các module giao diện theo từng trang.
 
-Responsibilities:
-- Render product cards, navigation, cart, and form feedback.
-- Capture user interactions.
-- Call application services.
-- Update the view from service results or application events.
+Trách nhiệm:
+- Hiển thị thẻ sản phẩm, điều hướng, giỏ hàng và phản hồi của biểu mẫu.
+- Tiếp nhận tương tác của người dùng.
+- Gọi các dịch vụ ứng dụng.
+- Cập nhật giao diện dựa trên kết quả dịch vụ hoặc sự kiện của ứng dụng.
 
-Rules:
-- Must not calculate authoritative business totals independently.
-- Must not read/write LocalStorage directly.
-- Must not call Supabase directly.
-- Must not contain duplicated business validation.
+Quy tắc:
+- Không tự tính toán các tổng tiền nghiệp vụ có tính quyết định.
+- Không đọc/ghi LocalStorage trực tiếp.
+- Không gọi Supabase trực tiếp.
+- Không chứa các quy tắc kiểm tra nghiệp vụ bị lặp lại.
 
-### 3.2 Application / business layer
+### 3.2. Tầng ứng dụng / nghiệp vụ
 
-**Location:** `services/`.
+**Vị trí:** `services/`.
 
-Responsibilities:
-- Implement use cases such as listing products, adding cart items, changing quantity, removing items, and preparing a checkout.
-- Enforce business rules and coordinate repositories.
-- Return predictable results or throw documented domain/application errors.
+Trách nhiệm:
+- Triển khai các ca sử dụng như lấy danh sách sản phẩm, thêm sản phẩm vào giỏ, thay đổi số lượng, xóa sản phẩm và chuẩn bị thanh toán.
+- Thực thi quy tắc nghiệp vụ và điều phối các repository.
+- Trả về kết quả nhất quán hoặc phát sinh các lỗi miền nghiệp vụ/ứng dụng đã được mô tả.
 
-Rules:
-- Must not depend on DOM elements.
-- Must not know whether data is stored in LocalStorage, memory, or a remote service.
-- Receive dependencies through constructor/function parameters (manual dependency injection).
+Quy tắc:
+- Không phụ thuộc vào các phần tử DOM.
+- Không cần biết dữ liệu được lưu trong LocalStorage, bộ nhớ hay dịch vụ từ xa.
+- Nhận các thành phần phụ thuộc thông qua tham số hàm/constructor (Dependency Injection thủ công).
 
-### 3.3 Data access layer
+### 3.3. Tầng truy cập dữ liệu
 
-**Location:** `repositories/`.
+**Vị trí:** `repositories/`.
 
-Responsibilities:
-- Define and implement data access operations.
-- Isolate serialization, LocalStorage access, and future API calls.
-- Validate and normalize data received from persistence boundaries.
+Trách nhiệm:
+- Xác định và triển khai các thao tác truy cập dữ liệu.
+- Cô lập việc tuần tự hóa dữ liệu, truy cập LocalStorage và các lời gọi API trong tương lai.
+- Kiểm tra và chuẩn hóa dữ liệu tại ranh giới tiếp nhận dữ liệu từ nơi lưu trữ.
 
-Phase 1 implementations may include:
+Các triển khai có thể có trong Giai đoạn 1:
 - `LocalStorageCartRepository`
-- `StaticProductRepository` (or an in-memory/static-data repository)
+- `StaticProductRepository` (hoặc repository sử dụng dữ liệu tĩnh/trong bộ nhớ)
 
-Phase 2 may add remote implementations without moving persistence code into services or UI modules.
+Giai đoạn 2 có thể bổ sung các triển khai từ xa mà không chuyển logic lưu trữ vào tầng dịch vụ hoặc module giao diện.
 
-### 3.4 Shared utilities and configuration
+### 3.4. Tiện ích dùng chung và cấu hình
 
-**Location:** `utils/` and `config/`.
+**Vị trí:** `utils/` và `config/`.
 
-Responsibilities:
-- Reusable pure helpers such as currency formatting and input normalization.
-- Application configuration and dependency composition.
-- Avoid placing business workflows in generic utility files.
+Trách nhiệm:
+- Cung cấp các hàm thuần có thể tái sử dụng, chẳng hạn định dạng tiền tệ và chuẩn hóa dữ liệu nhập.
+- Quản lý cấu hình ứng dụng và việc kết nối các thành phần phụ thuộc.
+- Không đặt các quy trình nghiệp vụ vào những tệp tiện ích chung chung.
 
-### 3.5 Static data and models
+### 3.5. Dữ liệu tĩnh và model
 
-**Location:** `data/` and optionally `models/`.
+**Vị trí:** `data/` và có thể có `models/`.
 
-- Keep initial product catalogue data separate from rendering code.
-- Prefer simple, validated data objects unless a model class provides meaningful behavior or invariants.
-- Do not create classes solely to imitate Java or to satisfy a folder structure.
+- Tách dữ liệu danh mục sản phẩm ban đầu khỏi mã hiển thị giao diện.
+- Ưu tiên các đối tượng dữ liệu đơn giản đã được kiểm tra, trừ khi một lớp model thực sự cung cấp hành vi hoặc các bất biến có ý nghĩa.
+- Không tạo class chỉ để mô phỏng Java hoặc để lấp đầy cấu trúc thư mục.
 
-## 4. Proposed Directory Structure
+## 4. Cấu trúc thư mục đề xuất
 
-Create files incrementally when implementation begins; do not create empty placeholder files.
+Chỉ tạo tệp theo từng bước khi bắt đầu triển khai; không tạo hàng loạt tệp giữ chỗ rỗng.
 
 ```text
 public/
@@ -138,143 +138,144 @@ docs/
 └── architecture.md
 ```
 
-The structure is a target map, not a mandate to create every file immediately. Add `factories/`, `strategies/`, or further modules only when a concrete use case needs them.
+Cấu trúc trên là bản đồ định hướng, không phải yêu cầu phải tạo mọi tệp ngay lập tức. Chỉ bổ sung `factories/`, `strategies/` hoặc module khác khi có ca sử dụng cụ thể cần đến.
 
-## 5. Dependency Direction
+## 5. Hướng phụ thuộc
 
-The intended dependency direction is:
+Hướng phụ thuộc dự kiến:
 
 ```text
-UI Components
-     |
-     v
-Application Services
-     |
-     v
-Repository Contracts / Expected Operations
-     ^
-     |
-Repository Implementations
-     |
-     v
-LocalStorage / Static Data / Future API
+Thành phần giao diện (UI Components)
+              |
+              v
+Dịch vụ ứng dụng (Application Services)
+              |
+              v
+Hợp đồng Repository / Các thao tác được kỳ vọng
+              ^
+              |
+Các triển khai Repository
+              |
+              v
+LocalStorage / Dữ liệu tĩnh / API trong tương lai
 ```
 
-Composition happens at the application entry point (`config/create-app.js` or `main.js`): instantiate repository implementations, inject them into services, then provide services to UI components.
+Việc kết nối các thành phần được thực hiện tại điểm khởi tạo ứng dụng (`config/create-app.js` hoặc `main.js`): khởi tạo các repository cụ thể, truyền chúng vào dịch vụ, sau đó cung cấp dịch vụ cho các thành phần giao diện.
 
-Business services must depend on the operations they need, not on browser storage APIs or a specific Supabase client.
+Các dịch vụ nghiệp vụ phải phụ thuộc vào những thao tác mà chúng cần, không phụ thuộc trực tiếp vào API lưu trữ của trình duyệt hoặc một Supabase client cụ thể.
 
-## 6. SOLID Application Guidelines
+## 6. Hướng dẫn áp dụng SOLID
 
-### S — Single Responsibility Principle
+### S — Single Responsibility Principle (Nguyên tắc đơn trách nhiệm)
 
-Each module should have one cohesive reason to change.
+Mỗi module nên có một lý do thay đổi mang tính gắn kết.
 
-Examples:
-- `CartService`: cart use cases and cart business rules.
-- `CartRepository`: cart persistence and serialization.
-- `CartUI`: rendering cart state and handling cart-related UI interactions.
-- `currency.js`: currency formatting only.
+Ví dụ:
+- `CartService`: các ca sử dụng và quy tắc nghiệp vụ của giỏ hàng.
+- `CartRepository`: lưu trữ và tuần tự hóa dữ liệu giỏ hàng.
+- `CartUI`: hiển thị trạng thái giỏ hàng và xử lý tương tác giao diện liên quan.
+- `currency.js`: chỉ định dạng tiền tệ.
 
-Do not create one large module that handles rendering, calculations, storage, and checkout.
+Không tạo một module lớn vừa hiển thị giao diện, tính toán, lưu trữ vừa xử lý thanh toán.
 
-### O — Open/Closed Principle
+### O — Open/Closed Principle (Nguyên tắc đóng/mở)
 
-Prefer extension points when a real variation is expected.
+Ưu tiên các điểm mở rộng khi thực sự dự kiến có nhiều biến thể.
 
-Example: introduce a separate repository implementation for remote cart/order data rather than adding LocalStorage-versus-Supabase conditionals throughout the service layer.
+Ví dụ: tạo một triển khai repository riêng cho dữ liệu giỏ hàng/đơn hàng từ xa thay vì thêm các điều kiện phân biệt LocalStorage và Supabase ở khắp tầng dịch vụ.
 
-Do not add plugin registries or generic extension frameworks without a real second implementation or use case.
+Không tạo plugin registry hoặc framework mở rộng tổng quát khi chưa có triển khai thứ hai hay ca sử dụng thực tế.
 
-### L — Liskov Substitution Principle
+### L — Liskov Substitution Principle (Nguyên tắc thay thế Liskov)
 
-When multiple implementations fulfill the same repository contract, each must preserve the expected behavior, input/output shape, and error semantics.
+Khi có nhiều triển khai cùng đáp ứng một hợp đồng repository, mỗi triển khai phải giữ nguyên hành vi, cấu trúc đầu vào/đầu ra và cách biểu đạt lỗi như kỳ vọng.
 
-Example: a LocalStorage cart repository and a future remote cart repository must both satisfy the operations expected by CartService. Do not claim substitutability if one implementation silently changes the meaning of an operation.
+Ví dụ: repository giỏ hàng dùng LocalStorage và repository giỏ hàng từ xa trong tương lai đều phải đáp ứng các thao tác mà CartService cần. Không khẳng định có thể thay thế cho nhau nếu một triển khai âm thầm thay đổi ý nghĩa của thao tác.
 
-### I — Interface Segregation Principle
+### I — Interface Segregation Principle (Nguyên tắc phân tách interface)
 
-JavaScript does not require Java-style interface declarations. Express small contracts through the operations a consumer actually needs.
+JavaScript không bắt buộc khai báo interface theo kiểu Java. Hãy thể hiện hợp đồng nhỏ thông qua các thao tác mà bên sử dụng thực sự cần.
 
-Example: a service that only reads products should receive a read-only product repository capability rather than a large object containing unrelated admin mutation methods.
+Ví dụ: dịch vụ chỉ đọc sản phẩm nên nhận khả năng truy cập repository chỉ đọc, thay vì một đối tượng lớn chứa cả các phương thức quản trị không liên quan.
 
-### D — Dependency Inversion Principle
+### D — Dependency Inversion Principle (Nguyên tắc đảo ngược phụ thuộc)
 
-High-level business services must not instantiate or directly depend on low-level browser or vendor APIs.
+Các dịch vụ nghiệp vụ cấp cao không được tự khởi tạo hoặc phụ thuộc trực tiếp vào API trình duyệt hay API của nhà cung cấp cấp thấp.
 
-Inject repository dependencies into services. Keep concrete dependency creation in the composition root.
+Truyền repository vào dịch vụ dưới dạng dependency. Việc tạo các dependency cụ thể được tập trung tại composition root (điểm kết nối thành phần).
 
-## 7. Design Patterns
+## 7. Các mẫu thiết kế
 
-Use patterns to address concrete needs; do not use them as decoration.
+Chỉ sử dụng mẫu thiết kế để giải quyết nhu cầu cụ thể; không dùng chúng làm yếu tố trang trí.
 
-| Pattern | Planned use | When to introduce |
+| Mẫu thiết kế | Dự kiến áp dụng | Thời điểm đưa vào |
 |---|---|---|
-| Repository | Isolate product/cart/order data access. | From the first persistence-backed use case. |
-| Dependency Injection | Supply repository implementations to services. | At application composition time. |
-| Observer / Pub-Sub | Notify independent UI regions that cart state changed. | When multiple components need the same state change without direct coupling. |
-| Strategy | Encapsulate interchangeable pricing, discount, or delivery calculations. | Only when at least two real algorithms/variants exist. |
-| Factory | Centralize creation of objects with meaningful configuration/variation. | Only when construction logic becomes non-trivial or has multiple variants. |
-| Module pattern | Encapsulate code using ES module boundaries. | Throughout the application. |
+| Repository | Cô lập việc truy cập dữ liệu sản phẩm/giỏ hàng/đơn hàng. | Từ ca sử dụng đầu tiên cần lưu trữ dữ liệu. |
+| Dependency Injection | Cung cấp triển khai repository cho các dịch vụ. | Khi kết nối các thành phần của ứng dụng. |
+| Observer / Pub-Sub | Thông báo cho các vùng giao diện độc lập khi trạng thái giỏ hàng thay đổi. | Khi nhiều thành phần cần nhận cùng thay đổi trạng thái mà không phụ thuộc trực tiếp vào nhau. |
+| Strategy | Đóng gói các cách tính giá, giảm giá hoặc phí giao hàng có thể thay thế. | Chỉ khi tồn tại ít nhất hai thuật toán/biến thể thực tế. |
+| Factory | Tập trung việc tạo đối tượng có cấu hình hoặc biến thể đáng kể. | Chỉ khi logic khởi tạo trở nên phức tạp hoặc có nhiều biến thể. |
+| Module pattern | Đóng gói mã thông qua ranh giới ES Modules. | Xuyên suốt ứng dụng. |
 
-Do not introduce a pattern merely because it appears in this document. The simplest design that satisfies the requirement is preferred.
+Không đưa một mẫu thiết kế vào chỉ vì nó xuất hiện trong tài liệu này. Ưu tiên thiết kế đơn giản nhất đáp ứng được yêu cầu.
 
-## 8. DRY and Code Reuse
+## 8. DRY và tái sử dụng mã nguồn
 
-- Keep each business rule in one authoritative place.
-- Reuse pure helpers for genuinely shared formatting and validation rules.
-- Avoid copying price/quantity calculations into UI components.
-- Share markup/rendering helpers only when the abstraction remains clear.
-- Do not force unrelated code into a generic helper just because two snippets look similar.
-- Prefer clear duplication over a premature abstraction that hides intent; refactor when the duplication represents the same rule or responsibility.
+- Đặt mỗi quy tắc nghiệp vụ tại một nơi có thẩm quyền duy nhất.
+- Tái sử dụng các hàm thuần cho quy tắc định dạng và kiểm tra thực sự được dùng chung.
+- Tránh sao chép phép tính giá/số lượng vào các thành phần giao diện.
+- Chỉ dùng chung hàm tạo giao diện khi phần trừu tượng vẫn rõ ràng.
+- Không ép các đoạn mã không liên quan vào một hàm tiện ích chung chỉ vì chúng trông giống nhau.
+- Chấp nhận sự lặp lại rõ ràng hơn một phần trừu tượng được tạo quá sớm và che khuất ý định; chỉ tái cấu trúc khi phần lặp lại thực sự đại diện cho cùng một quy tắc hoặc trách nhiệm.
 
-## 9. Error Handling and Data Boundaries
+## 9. Xử lý lỗi và ranh giới dữ liệu
 
-- Treat LocalStorage and future API responses as untrusted input.
-- Handle unavailable storage, malformed JSON, missing fields, and invalid values.
-- Keep user-facing messages in the presentation layer; services should return meaningful results/errors without manipulating the DOM.
-- Avoid silently swallowing errors.
-- Do not expose stack traces or internal implementation details to customers.
-- Phase 2 must revalidate prices, product availability, permissions, and order data on a trusted backend.
+- Xem dữ liệu từ LocalStorage và API trong tương lai là dữ liệu đầu vào không đáng tin cậy.
+- Xử lý trường hợp bộ nhớ không khả dụng, JSON sai định dạng, thiếu trường và giá trị không hợp lệ.
+- Thông báo hiển thị cho khách hàng thuộc tầng trình bày; dịch vụ chỉ trả về kết quả/lỗi có ý nghĩa, không thao tác DOM.
+- Không âm thầm bỏ qua lỗi.
+- Không để lộ stack trace hoặc chi tiết triển khai nội bộ cho khách hàng.
+- Trong Giai đoạn 2, backend đáng tin cậy phải kiểm tra lại giá, tình trạng sản phẩm, quyền truy cập và dữ liệu đơn hàng.
 
-## 10. State Management
+## 10. Quản lý trạng thái
 
-Phase 1 cart state is managed through CartService:
-1. UI calls a cart use case.
-2. CartService validates the requested operation and updates the in-memory cart state.
-3. CartRepository persists the resulting state.
-4. CartService returns the updated state or publishes a cart-changed event when event-based coordination is needed.
-5. UI renders the returned/current state.
+Trong Giai đoạn 1, trạng thái giỏ hàng được quản lý thông qua CartService:
 
-Avoid maintaining separate, conflicting cart totals or item quantities in multiple UI components.
+1. Giao diện gọi một ca sử dụng của giỏ hàng.
+2. CartService kiểm tra thao tác được yêu cầu và cập nhật trạng thái giỏ hàng trong bộ nhớ.
+3. CartRepository lưu trạng thái mới.
+4. CartService trả về trạng thái đã cập nhật hoặc phát sự kiện cart-changed khi cần phối hợp giữa các thành phần bằng sự kiện.
+5. Giao diện hiển thị trạng thái hiện tại/được trả về.
 
-## 11. Testing Strategy
+Tránh duy trì nhiều bản tổng tiền hoặc số lượng sản phẩm mâu thuẫn nhau ở các thành phần giao diện khác nhau.
 
-- Unit-test pure business rules such as quantity validation and subtotal calculation.
-- Test CartService with a fake/in-memory repository.
-- Test LocalStorage repository behavior with valid, missing, malformed, and unavailable storage cases.
-- Test UI behavior for empty cart, populated cart, quantity changes, removal, and form errors.
-- Perform responsive and keyboard-navigation checks.
-- Phase 2 adds integration tests for Supabase access policies, authorization, and trusted order creation.
+## 11. Chiến lược kiểm thử
 
-## 12. Phase 2 Evolution
+- Kiểm thử đơn vị các quy tắc nghiệp vụ thuần như kiểm tra số lượng và tính tổng phụ.
+- Kiểm thử CartService bằng repository giả hoặc repository trong bộ nhớ.
+- Kiểm thử hành vi LocalStorage repository với các trường hợp dữ liệu hợp lệ, bị thiếu, sai định dạng và bộ nhớ không khả dụng.
+- Kiểm thử giao diện với giỏ hàng rỗng, giỏ có sản phẩm, thay đổi số lượng, xóa sản phẩm và lỗi biểu mẫu.
+- Kiểm tra khả năng hiển thị thích ứng và điều hướng bằng bàn phím.
+- Giai đoạn 2 bổ sung kiểm thử tích hợp cho chính sách truy cập Supabase, phân quyền và tạo đơn hàng tại môi trường đáng tin cậy.
 
-When Supabase is introduced:
-- Add remote repository implementations or API adapters behind the existing service-facing contracts.
-- Keep Supabase client setup in a dedicated infrastructure/configuration module.
-- Never expose the service-role key in frontend code.
-- Enable and test Row Level Security for tables containing user-owned or privileged data.
-- Revalidate order totals and product availability in a trusted environment.
-- Review authentication, storage policies, error handling, and data migration before release.
+## 12. Mở rộng kiến trúc trong Giai đoạn 2
 
-## 13. Architecture Decision Record
+Khi tích hợp Supabase:
+- Bổ sung các triển khai repository từ xa hoặc API adapter phía sau những hợp đồng hiện có mà tầng dịch vụ sử dụng.
+- Đặt cấu hình Supabase client trong module hạ tầng/cấu hình riêng.
+- Tuyệt đối không để lộ service-role key trong mã frontend.
+- Bật và kiểm thử Row Level Security (RLS) cho các bảng chứa dữ liệu thuộc người dùng hoặc dữ liệu cần phân quyền.
+- Kiểm tra lại tổng tiền đơn hàng và tình trạng sản phẩm trong môi trường đáng tin cậy.
+- Rà soát xác thực, chính sách Storage, xử lý lỗi và di chuyển dữ liệu trước khi phát hành.
 
-| Decision | Rationale |
+## 13. Bản ghi quyết định kiến trúc
+
+| Quyết định | Lý do |
 |---|---|
-| Vanilla JavaScript ES modules | Fits course scope and provides explicit module boundaries without framework overhead. |
-| Lightweight layered architecture | Separates UI, business logic, and persistence while remaining manageable for a small project. |
-| Manual dependency injection | Makes dependencies explicit without adding a container/framework. |
-| LocalStorage for Phase 1 cart | Supports persistence without a backend; isolated behind a repository. |
-| Supabase deferred to Phase 2 | Allows frontend behavior and contracts to stabilize before cloud integration. |
-| Pragmatic SOLID and patterns | Improves maintainability without overengineering. |
-| Keep deployment source under `public/` | Preserves the course/repository deployment requirement. |
+| JavaScript thuần với ES Modules | Phù hợp phạm vi học phần và tạo ranh giới module rõ ràng mà không cần framework. |
+| Kiến trúc phân lớp tinh gọn | Tách giao diện, logic nghiệp vụ và lưu trữ nhưng vẫn dễ quản lý với dự án nhỏ. |
+| Dependency Injection thủ công | Làm rõ dependency mà không cần thêm container/framework. |
+| LocalStorage cho giỏ hàng Giai đoạn 1 | Cho phép lưu trạng thái mà không cần backend; được cô lập thông qua repository. |
+| Để Supabase sang Giai đoạn 2 | Cho phép hành vi frontend và các hợp đồng ổn định trước khi tích hợp cloud. |
+| Áp dụng SOLID và mẫu thiết kế một cách thực tiễn | Cải thiện khả năng bảo trì mà không thiết kế quá mức cần thiết. |
+| Giữ mã nguồn triển khai trong `public/` | Đáp ứng yêu cầu triển khai của học phần/repository. |
