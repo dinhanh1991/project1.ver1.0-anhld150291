@@ -42,7 +42,7 @@ Menu Điện thoại mở/đóng bằng nút có nhãn truy cập rõ ràng; cá
 ┌────────────────────────────────────────────────────────────────────────────┐
 │ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ HERO                                                                       │
+│ KHU VỰC NỔI BẬT                                                                       │
 │ [Tiêu đề nổi bật + mô tả + nút Đặt pizza ngay]      [Ảnh pizza chủ đạo]   │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ 4 ĐIỂM NỔI BẬT                                                             │
@@ -72,7 +72,7 @@ Menu Điện thoại mở/đóng bằng nút có nhãn truy cập rõ ràng; cá
 ┌──────────────────────────────┐
 │ THANH ĐIỀU HƯỚNG             │
 ├──────────────────────────────┤
-│ HERO                         │
+│ KHU VỰC NỔI BẬT                         │
 │ Tiêu đề chính                │
 │ Nội dung giới thiệu          │
 │ [Đặt pizza ngay]             │
@@ -395,7 +395,7 @@ Trang chủ phải giúp khách nhận diện 1Pizza 365 ngay khi tải trang, h
 │                                                                              │
 │  [NHÃN: HƯƠNG VỊ ĐÁNG NHỚ]                  ┌─────────────────────────────┐  │
 │  Pizza ngon,                               │                             │  │
-│  vui trọn từng                             │       ẢNH PIZZA HERO         │  │
+│  vui trọn từng                             │       ẢNH PIZZA KHU VỰC NỔI BẬT         │  │
 │  khoảnh khắc.                              │       (ảnh tự sản xuất)      │  │
 │                                             │                             │  │
 │  Nguyên liệu chọn lọc,                     └─────────────────────────────┘  │
@@ -446,7 +446,7 @@ Trang chủ phải giúp khách nhận diện 1Pizza 365 ngay khi tải trang, h
 │ [Xem thực đơn]                   │
 │ [Khám phá ưu đãi]                │
 │ ┌──────────────────────────────┐ │
-│ │         ẢNH PIZZA HERO       │ │
+│ │         ẢNH PIZZA KHU VỰC NỔI BẬT       │ │
 │ └──────────────────────────────┘ │
 ├──────────────────────────────────┤
 │ LÝ DO CHỌN 1PIZZA 365            │
@@ -677,7 +677,7 @@ Giỏ hàng phải giúp người mua xác nhận món, điều chỉnh số lư
 | Tạm tính | Tổng của đơn giá × số lượng của tất cả dòng |
 | Phí giao hàng | Giai đoạn 1 chưa triển khai tính phí; hiển thị **Chưa áp dụng** hoặc không hiển thị dòng này |
 | Tổng cộng | Bằng tạm tính trong Giai đoạn 1; không cộng phí giả |
-| nút kêu gọi hành động checkout | Đỏ, toàn chiều rộng khung tóm tắt; bị vô hiệu hóa khi giỏ trống |
+| nút đặt hàng | Đỏ, toàn chiều rộng khung tóm tắt; bị vô hiệu hóa khi giỏ trống |
 | Tiếp tục mua sắm | Nút phụ, dẫn tới Thực đơn |
 | Demo disclosure | Luôn hiển thị trước khi người dùng sang Đặt hàng |
 
@@ -738,7 +738,7 @@ Giỏ hàng phải giúp người mua xác nhận món, điều chỉnh số lư
 - Ảnh nội dung có văn bản thay thế tiếng Việt có ý nghĩa; ảnh trang trí dùng văn bản thay thế rỗng.
 - Không nhúng chữ quan trọng như giá, tên sản phẩm hoặc nút kêu gọi hành động vào trong ảnh.
 
-## 17. Tiêu chí nghiệm thu High-Fidelity
+## 17. Tiêu chí nghiệm thu Độ trung thực cao
 
 ### Trang chủ
 - [ ] Khu vực nổi bật thể hiện rõ tên thương hiệu, thông điệp, ảnh chủ đạo và nút kêu gọi hành động.
