@@ -1,321 +1,327 @@
-# 1Pizza 365 — Low-Fidelity Wireframes
+# 1Pizza 365 — Wireframe giao diện Desktop và Mobile
 
-- **Document:** Page Structure and Responsive Wireframes
-- **Version:** 1.0
-- **Status:** Draft for review
-- **Scope:** Phase 1
-- **Related documents:** [Requirements](./requirements.md), [Software Architecture](./architecture.md), [Sitemap & User Flow](./sitemap-user-flow.md)
+- **Tài liệu:** Khung bố cục và cấu trúc giao diện
+- **Phiên bản:** 1.1
+- **Trạng thái:** Bản nháp đã chốt định hướng thương hiệu
+- **Phạm vi:** Phase 1
+- **Tài liệu liên quan:** [Yêu cầu](./requirements.md), [Kiến trúc phần mềm](./architecture.md), [Sitemap và User Flow](./sitemap-user-flow.md), [Design System](./design-system.md)
 
-## 1. Wireframe Principles
+## 1. Định hướng giao diện đã thống nhất
 
-- Define content hierarchy and interaction placement before visual styling.
-- Use semantic HTML landmarks: header, nav, main, section, article, form, and footer.
-- Desktop uses a centered content container and responsive grid.
-- Mobile uses a single-column layout, compact navigation, and full-width primary actions.
-- Reuse the same header, footer, product card, price display, and form-field patterns.
-- This is a low-fidelity structural draft; final colors, typography, imagery, and spacing belong to the Design System stage.
+- Phong cách thương hiệu pizza hiện đại, nổi bật, thân thiện và dễ nhận diện.
+- Nền sáng; màu đỏ là màu nhận diện chính; màu vàng là màu nhấn.
+- Không sao chép bố cục, hình ảnh, nội dung, logo hoặc nhận diện của thương hiệu pizza hiện có.
+- **Toàn bộ nội dung hiển thị cho khách hàng bằng tiếng Việt:** menu, tiêu đề, nút, nhãn biểu mẫu, thông báo, trạng thái, lỗi xác thực và nội dung chân trang.
+- Tên thương hiệu **1Pizza 365**, tên sản phẩm và mã tham chiếu có thể giữ nguyên theo quy ước.
+- Wireframe xác định cấu trúc và thứ tự nội dung; màu sắc, font chữ, hình ảnh và thông số hoàn chỉnh được quy định trong Design System.
+- Dùng HTML semantic; bố cục Desktop ưu tiên lưới nhiều cột, Mobile ưu tiên một cột và thao tác cảm ứng thuận tiện.
 
-## 2. Shared Header
+## 2. Thanh điều hướng dùng chung
 
 ### Desktop
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  1PIZZA 365       Home   Menu   Combos   About   Contact       Cart ( 0 )  │
+│  1PIZZA 365       Trang chủ  Thực đơn  Combo  Giới thiệu  Liên hệ  Giỏ hàng│
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 ```text
 ┌──────────────────────────────────┐
-│  1PIZZA 365       [Cart 0] [Menu] │
+│  1PIZZA 365          [Giỏ hàng 0] │
+│                         [☰ Menu] │
 └──────────────────────────────────┘
 ```
 
-The mobile menu opens/closes accessibly and exposes the same navigation destinations.
+Menu Mobile mở/đóng bằng nút có nhãn truy cập rõ ràng; các liên kết giống điều hướng Desktop.
 
-## 3. Home Page
+## 3. Trang chủ
 
 ### Desktop
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ HEADER                                                                     │
+│ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ HERO                                                                       │
-│ [Headline + supporting copy + CTA]                 [Hero image]            │
+│ [Tiêu đề nổi bật + mô tả + nút Đặt pizza ngay]      [Ảnh pizza chủ đạo]   │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ BRAND ADVANTAGES                                                           │
-│ [Advantage 1]       [Advantage 2]       [Advantage 3]       [Advantage 4]  │
+│ 4 ĐIỂM NỔI BẬT                                                             │
+│ [Ưu điểm 1]       [Ưu điểm 2]       [Ưu điểm 3]       [Ưu điểm 4]          │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FEATURED COMBOS                                                            │
-│ [Combo S card]              [Combo M card]              [Combo L card]     │
+│ COMBO ƯU ĐÃI                                                               │
+│ [Combo S]                  [Combo M]                  [Combo L]            │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ PIZZA MENU / CATEGORY HIGHLIGHTS                                           │
-│ [Category filters]                                                          │
-│ [Pizza card]             [Pizza card]             [Pizza card]              │
-│ [Pizza card]             [Pizza card]             [Pizza card]              │
-│ [View full menu CTA]                                                        │
+│ THỰC ĐƠN PIZZA                                                             │
+│ [Tất cả] [Hải sản] [Thịt] [Rau củ] [Cay]                                   │
+│ [Thẻ pizza]             [Thẻ pizza]             [Thẻ pizza]                │
+│ [Thẻ pizza]             [Thẻ pizza]             [Thẻ pizza]                │
+│                         [Xem toàn bộ thực đơn]                             │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ ABOUT / BRAND STORY                                                        │
-│ [Image]                                      [Story + supporting content]  │
+│ CÂU CHUYỆN 1PIZZA 365                                                      │
+│ [Ảnh thương hiệu]                         [Nội dung giới thiệu]            │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ CONTACT                                                                    │
-│ [Contact details]                           [Name / Email / Message / CTA] │
+│ LIÊN HỆ                                                                    │
+│ [Thông tin cửa hàng]                     [Họ tên / Email / Nội dung / Gửi]│
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FOOTER                                                                     │
+│ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 ```text
 ┌──────────────────────────────┐
-│ HEADER                       │
+│ THANH ĐIỀU HƯỚNG             │
 ├──────────────────────────────┤
 │ HERO                         │
-│ Headline                     │
-│ Supporting copy              │
-│ [Primary CTA]                 │
-│ [Hero image]                 │
+│ Tiêu đề chính                │
+│ Nội dung giới thiệu          │
+│ [Đặt pizza ngay]             │
+│ [Ảnh pizza]                  │
 ├──────────────────────────────┤
-│ BRAND ADVANTAGES             │
-│ [Advantage 1]                │
-│ [Advantage 2]                │
-│ [Advantage 3]                │
-│ [Advantage 4]                │
+│ VÌ SAO CHỌN 1PIZZA 365?      │
+│ [Ưu điểm 1]                  │
+│ [Ưu điểm 2]                  │
+│ [Ưu điểm 3]                  │
+│ [Ưu điểm 4]                  │
 ├──────────────────────────────┤
-│ FEATURED COMBOS              │
-│ [Combo S card]               │
-│ [Combo M card]               │
-│ [Combo L card]               │
+│ COMBO ƯU ĐÃI                 │
+│ [Combo S]                    │
+│ [Combo M]                    │
+│ [Combo L]                    │
 ├──────────────────────────────┤
-│ PIZZA MENU                   │
-│ [Horizontal category list]   │
-│ [Pizza card]                 │
-│ [Pizza card]                 │
-│ [Pizza card]                 │
-│ [View full menu]             │
+│ THỰC ĐƠN PIZZA               │
+│ [Danh mục cuộn ngang]        │
+│ [Thẻ pizza]                  │
+│ [Thẻ pizza]                  │
+│ [Thẻ pizza]                  │
+│ [Xem toàn bộ thực đơn]       │
 ├──────────────────────────────┤
-│ ABOUT                        │
-│ [Image]                      │
-│ [Story]                      │
+│ CÂU CHUYỆN THƯƠNG HIỆU       │
+│ [Ảnh]                        │
+│ [Nội dung]                   │
 ├──────────────────────────────┤
-│ CONTACT                      │
-│ [Name]                       │
+│ LIÊN HỆ                      │
+│ [Họ và tên]                  │
 │ [Email]                      │
-│ [Message]                    │
-│ [Submit]                     │
+│ [Nội dung]                   │
+│ [Gửi liên hệ]                │
 ├──────────────────────────────┤
-│ FOOTER                       │
+│ CHÂN TRANG                   │
 └──────────────────────────────┘
 ```
 
-## 4. Menu Page
+## 4. Trang thực đơn
 
 ### Desktop
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ HEADER                                                                     │
+│ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Menu title + short introduction                                            │
-│ [All] [Classic] [Seafood] [Vegetarian] [Spicy]                              │
+│ THỰC ĐƠN PIZZA                                                             │
+│ Khám phá các loại pizza của 1Pizza 365                                     │
+│ [Tất cả] [Hải sản] [Thịt] [Rau củ] [Cay]                                   │
 │                                                                            │
-│ [Product card]       [Product card]       [Product card]                   │
-│ [Product card]       [Product card]       [Product card]                   │
+│ [Thẻ sản phẩm]       [Thẻ sản phẩm]       [Thẻ sản phẩm]                   │
+│ [Thẻ sản phẩm]       [Thẻ sản phẩm]       [Thẻ sản phẩm]                   │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FOOTER                                                                     │
+│ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 ```text
 ┌──────────────────────────────┐
-│ HEADER                       │
+│ THANH ĐIỀU HƯỚNG             │
 ├──────────────────────────────┤
-│ Menu title                   │
-│ [Horizontal category chips]  │
-│ [Product card]               │
-│ [Product card]               │
-│ [Product card]               │
-│ [Product card]               │
+│ THỰC ĐƠN PIZZA               │
+│ [Danh mục cuộn ngang]        │
+│ [Thẻ sản phẩm]               │
+│ [Thẻ sản phẩm]               │
+│ [Thẻ sản phẩm]               │
+│ [Thẻ sản phẩm]               │
 ├──────────────────────────────┤
-│ FOOTER                       │
+│ CHÂN TRANG                   │
 └──────────────────────────────┘
 ```
 
-## 5. Product Detail Page
+## 5. Trang chi tiết pizza
 
-Route: `product.html?productId={id}`
+Đường dẫn: `product.html?productId={id}`
 
 ### Desktop
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ HEADER                                                                     │
+│ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Breadcrumb: Home / Menu / Product                                          │
+│ Trang chủ / Thực đơn / Tên pizza                                           │
 │                                                                            │
-│ [Large product image]       Product name                                   │
-│                              Description                                   │
-│                              Price                                         │
+│ [Ảnh pizza lớn]              TÊN PIZZA                                     │
+│                              Mô tả sản phẩm                                │
+│                              Giá bán                                       │
 │                              [ - ] [ 1 ] [ + ]                             │
-│                              [Add to cart]                                 │
-│                              [Continue browsing]                           │
+│                              [Thêm vào giỏ hàng]                           │
+│                              [Tiếp tục xem thực đơn]                       │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Related products                                                           │
+│ CÓ THỂ BẠN CŨNG THÍCH                                                     │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FOOTER                                                                     │
+│ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 ```text
 ┌──────────────────────────────┐
-│ HEADER                       │
+│ THANH ĐIỀU HƯỚNG             │
 ├──────────────────────────────┤
-│ Breadcrumb                   │
-│ [Product image]              │
-│ Product name                 │
-│ Description                  │
-│ Price                        │
+│ Trang chủ / Thực đơn         │
+│ [Ảnh pizza]                  │
+│ TÊN PIZZA                    │
+│ Mô tả sản phẩm               │
+│ Giá bán                      │
 │ [ - ] [ 1 ] [ + ]             │
-│ [Add to cart]                │
-│ Related products             │
+│ [Thêm vào giỏ hàng]          │
+│ CÓ THỂ BẠN CŨNG THÍCH        │
 ├──────────────────────────────┤
-│ FOOTER                       │
+│ CHÂN TRANG                   │
 └──────────────────────────────┘
 ```
 
-If `productId` is missing or unknown, show a not-found message and a link back to Menu.
+Nếu thiếu hoặc không tìm thấy `productId`, hiển thị thông báo **Không tìm thấy sản phẩm** và liên kết **Quay lại thực đơn**.
 
-## 6. Cart Page
+## 6. Trang giỏ hàng
 
 ### Desktop
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ HEADER                                                                     │
+│ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Your cart                                                                   │
-│ [Image] Product name       [ - ] [Qty] [ + ]       Unit price    [Remove]  │
-│ [Image] Product name       [ - ] [Qty] [ + ]       Unit price    [Remove]  │
+│ GIỎ HÀNG CỦA BẠN                                                           │
+│ [Ảnh] Tên pizza       [ - ] [SL] [ + ]       Đơn giá       [Xóa]           │
+│ [Ảnh] Tên pizza       [ - ] [SL] [ + ]       Đơn giá       [Xóa]           │
 │                                                                            │
-│ [Continue shopping]                               Subtotal                 │
-│                                                   Total                    │
-│                                                   [Proceed to checkout]    │
+│ [Tiếp tục mua sắm]                              Tạm tính                   │
+│                                                 Tổng cộng                  │
+│                                                 [Tiến hành đặt hàng]       │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FOOTER                                                                     │
+│ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 ```text
 ┌──────────────────────────────┐
-│ HEADER                       │
+│ THANH ĐIỀU HƯỚNG             │
 ├──────────────────────────────┤
-│ Your cart                    │
-│ [Image] Product name         │
-│         Unit price           │
-│         [ - ] [Qty] [ + ]    │
-│         [Remove]             │
-│ [Image] Product name         │
-│         Unit price           │
-│         [ - ] [Qty] [ + ]    │
-│         [Remove]             │
-│ [Continue shopping]          │
-│ Subtotal                     │
-│ Total                        │
-│ [Proceed to checkout]        │
+│ GIỎ HÀNG CỦA BẠN             │
+│ [Ảnh] Tên pizza              │
+│       Đơn giá                │
+│       [ - ] [SL] [ + ]       │
+│       [Xóa sản phẩm]         │
+│ [Ảnh] Tên pizza              │
+│       Đơn giá                │
+│       [ - ] [SL] [ + ]       │
+│       [Xóa sản phẩm]         │
+│ [Tiếp tục mua sắm]           │
+│ Tạm tính                     │
+│ Tổng cộng                    │
+│ [Tiến hành đặt hàng]         │
 ├──────────────────────────────┤
-│ FOOTER                       │
+│ CHÂN TRANG                   │
 └──────────────────────────────┘
 ```
 
-Empty state: explain that the cart is empty and provide a prominent link to Menu. Checkout action is unavailable in this state.
+Trạng thái giỏ hàng trống: hiển thị **Giỏ hàng của bạn đang trống** và nút **Khám phá thực đơn**. Không cho phép tiến hành đặt hàng khi giỏ trống.
 
-## 7. Checkout Page
+## 7. Trang đặt hàng
 
 ### Desktop
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ HEADER                                                                     │
+│ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ Checkout                                                                   │
+│ THÔNG TIN ĐẶT HÀNG                                                         │
 │                                                                            │
-│ CUSTOMER FORM                              ORDER SUMMARY                   │
-│ [Full name]                                Product x quantity              │
-│ [Phone]                                    Product x quantity              │
-│ [Delivery address]                         Subtotal                        │
-│ [Optional note]                            Total                           │
-│ [Confirm demo order]                                                       │
+│ THÔNG TIN KHÁCH HÀNG                    ĐƠN HÀNG CỦA BẠN                   │
+│ [Họ và tên]                             Pizza × số lượng                   │
+│ [Số điện thoại]                         Pizza × số lượng                   │
+│ [Địa chỉ giao hàng]                     Tạm tính                           │
+│ [Ghi chú (không bắt buộc)]              Tổng cộng                          │
+│ [Xác nhận đặt hàng demo]                                                   │
 │                                                                            │
-│ Notice: This is a demo checkout. No real order or payment is submitted.    │
+│ Lưu ý: Đây là chức năng mô phỏng. Không có đơn hàng thật hoặc thanh toán.  │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FOOTER                                                                     │
+│ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 ```text
 ┌──────────────────────────────┐
-│ HEADER                       │
+│ THANH ĐIỀU HƯỚNG             │
 ├──────────────────────────────┤
-│ Checkout                    │
-│ ORDER SUMMARY               │
-│ Product x quantity          │
-│ Subtotal / Total            │
-│ CUSTOMER INFORMATION        │
-│ [Full name]                 │
-│ [Phone]                     │
-│ [Delivery address]          │
-│ [Optional note]             │
-│ [Confirm demo order]        │
-│ Demo-only notice            │
+│ THÔNG TIN ĐẶT HÀNG           │
+│ ĐƠN HÀNG CỦA BẠN             │
+│ Pizza × số lượng             │
+│ Tạm tính / Tổng cộng         │
+│ THÔNG TIN KHÁCH HÀNG         │
+│ [Họ và tên]                  │
+│ [Số điện thoại]              │
+│ [Địa chỉ giao hàng]          │
+│ [Ghi chú không bắt buộc]     │
+│ [Xác nhận đặt hàng demo]     │
+│ Lưu ý: Đơn hàng mô phỏng     │
 ├──────────────────────────────┤
-│ FOOTER                       │
+│ CHÂN TRANG                   │
 └──────────────────────────────┘
 ```
 
-Validation errors appear next to their fields and are announced accessibly. Preserve entered values after validation failure.
+Lỗi xác thực hiển thị ngay cạnh trường tương ứng. Giữ lại dữ liệu khách đã nhập khi có lỗi.
 
-## 8. Order Result Page
+## 8. Trang kết quả đặt hàng
 
-### Desktop and Mobile
+### Desktop và Mobile
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│ HEADER                                                                     │
+│ THANH ĐIỀU HƯỚNG                                                           │
 ├────────────────────────────────────────────────────────────────────────────┤
 │                                                                            │
-│                         [Demo completion indicator]                       │
-│                         Demo checkout completed                            │
-│                         Reference: DEMO-...                                │
-│                         Order summary                                     │
-│                         Total amount                                      │
+│                         [Biểu tượng hoàn tất]                             │
+│                         ĐẶT HÀNG DEMO THÀNH CÔNG                          │
+│                         Mã tham chiếu: DEMO-...                            │
+│                         Tóm tắt đơn hàng                                  │
+│                         Tổng tiền                                         │
 │                                                                            │
-│        Important: This is a simulation. No real order was sent.            │
-│                         [Continue shopping]                               │
+│          Đây chỉ là mô phỏng. Đơn hàng chưa được gửi đến cửa hàng.         │
+│                         [Tiếp tục mua sắm]                                │
 │                                                                            │
 ├────────────────────────────────────────────────────────────────────────────┤
-│ FOOTER                                                                     │
+│ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-When no valid result is available, show an unavailable-result state and a link to Home or Menu. Never fabricate a successful order.
+Nếu không có kết quả hợp lệ, hiển thị **Không tìm thấy thông tin đặt hàng** và liên kết về Trang chủ hoặc Thực đơn. Không tự tạo kết quả thành công giả.
 
-## 9. Contact Form
+## 9. Biểu mẫu liên hệ
 
-Fields: name, email, message. Show required-field and email-format errors inline. Phase 1 provides a simulated acknowledgement only; no email is sent and no cloud record is created.
+Các trường hiển thị bằng tiếng Việt: **Họ và tên**, **Email**, **Nội dung liên hệ**, nút **Gửi liên hệ**. Lỗi bắt buộc và lỗi định dạng email hiển thị ngay cạnh trường. Phase 1 chỉ phản hồi mô phỏng; không gửi email và không lưu lên cloud.
 
-## 10. Responsive Behavior
+## 10. Quy tắc Responsive và khả năng truy cập
 
-- Desktop: multi-column product grids and two-column Product Detail, Cart, and Checkout layouts where appropriate.
-- Tablet: reduce grid columns and allow navigation to adapt without horizontal overflow.
-- Mobile: single-column content, stacked forms and summaries, horizontally scrollable category chips, and large touch targets.
-- At all widths: no horizontal page overflow; preserve readable text, visible focus states, keyboard access, and clear error messages.
+- Desktop: lưới sản phẩm nhiều cột; trang chi tiết và đặt hàng có thể chia hai cột.
+- Tablet: giảm số cột, điều chỉnh thanh điều hướng, không gây tràn ngang.
+- Mobile: bố cục một cột, biểu mẫu xếp dọc, danh mục có thể cuộn ngang, nút thao tác đủ lớn.
+- Mọi kích thước: không tràn ngang; nội dung dễ đọc; có trạng thái focus bàn phím; nhãn form rõ ràng; lỗi được thông báo dễ hiểu.
+- Không dùng màu sắc làm cách duy nhất để biểu đạt trạng thái.
 
-## 11. Review Checklist
+## 11. Checklist rà soát
 
-- [ ] Home contains all required sections.
-- [ ] Header navigation is consistent across pages.
-- [ ] Product Detail resolves by `productId`.
-- [ ] Cart has empty and populated states.
-- [ ] Checkout has validation and demo-only disclosure.
-- [ ] Order Result has success and unavailable states.
-- [ ] Desktop and mobile layouts are defined.
-- [ ] No Phase 2 authentication, cloud, payment, or admin screens are included.
+- [ ] Trang chủ có đủ các section bắt buộc.
+- [ ] Tất cả nhãn, nút, thông báo và nội dung giao diện bằng tiếng Việt.
+- [ ] Điều hướng nhất quán trên mọi trang.
+- [ ] Chi tiết sản phẩm lấy dữ liệu theo `productId`.
+- [ ] Giỏ hàng có trạng thái trống và có sản phẩm.
+- [ ] Trang đặt hàng có kiểm tra dữ liệu và thông báo mô phỏng.
+- [ ] Trang kết quả có trạng thái thành công và không tìm thấy.
+- [ ] Có bố cục Desktop và Mobile.
+- [ ] Không có màn hình đăng nhập, cloud, thanh toán hoặc quản trị thuộc Phase 2.
+- [ ] Thiết kế độc lập, không sao chép nhận diện thương hiệu khác.
