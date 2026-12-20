@@ -1,164 +1,164 @@
-# 1Pizza 365 — Software Requirements Specification
+# 1Pizza 365 — Đặc tả yêu cầu phần mềm
 
-- **Document:** Software Requirements Specification (SRS)
-- **Version:** 1.0
-- **Status:** Baseline for Phase 1
-- **Product:** 1Pizza 365
+- **Tài liệu:** Đặc tả yêu cầu phần mềm (SRS)
+- **Phiên bản:** 1.0
+- **Trạng thái:** Đường cơ sở cho Giai đoạn 1
+- **Sản phẩm:** 1Pizza 365
 - **Repository:** `dinhanh1991/project1.ver1.0-anhld150291`
 
-## 1. Purpose
+## 1. Mục đích
 
-1Pizza 365 is a responsive pizza-commerce website with a brand landing page and a customer-facing ordering flow. The first release focuses on a complete frontend experience using HTML5, CSS3, and vanilla JavaScript ES modules. It must be structured so that a cloud backend can be integrated in Phase 2 without rewriting the core business rules.
+1Pizza 365 là website kinh doanh pizza có khả năng hiển thị thích ứng, bao gồm trang giới thiệu thương hiệu và quy trình đặt hàng dành cho khách hàng. Phiên bản đầu tiên tập trung hoàn thiện trải nghiệm frontend bằng HTML5, CSS3 và JavaScript thuần với ES Modules. Cấu trúc hệ thống phải cho phép tích hợp backend cloud trong Giai đoạn 2 mà không cần viết lại các quy tắc nghiệp vụ cốt lõi.
 
-## 2. Product Goals
+## 2. Mục tiêu sản phẩm
 
-1. Present the 1Pizza 365 brand, menu, promotions, and key selling points.
-2. Let customers browse, filter, inspect, and add pizza products to a cart.
-3. Preserve cart contents across page reloads using browser LocalStorage.
-4. Validate checkout input and provide a clear demo order result in Phase 1.
-5. Maintain readable, testable, and extensible code using SOLID, appropriate design patterns, and DRY.
-6. Produce a deployable portfolio-quality project while preserving the course requirement to serve the website from the `public/` directory.
+1. Giới thiệu thương hiệu 1Pizza 365, thực đơn, chương trình khuyến mãi và các lợi thế chính.
+2. Cho phép khách hàng duyệt, lọc, xem chi tiết và thêm sản phẩm pizza vào giỏ hàng.
+3. Duy trì nội dung giỏ hàng qua các lần tải lại trang bằng LocalStorage của trình duyệt.
+4. Kiểm tra dữ liệu thanh toán và cung cấp kết quả đặt hàng mô phỏng rõ ràng trong Giai đoạn 1.
+5. Duy trì mã nguồn dễ đọc, dễ kiểm thử và có khả năng mở rộng bằng cách áp dụng SOLID, mẫu thiết kế phù hợp và DRY.
+6. Tạo ra dự án có thể triển khai, đủ chất lượng đưa vào portfolio, đồng thời đáp ứng yêu cầu học phần là phục vụ website từ thư mục `public/`.
 
-## 3. Scope
+## 3. Phạm vi
 
-### 3.1 Phase 1 — Frontend and local persistence
+### 3.1. Giai đoạn 1 — Frontend và lưu trữ cục bộ
 
-**Included**
-- Responsive landing page and product catalogue.
-- Product category filtering and product detail presentation.
-- Add, update quantity, and remove cart items.
-- Cart subtotal and order summary calculations.
-- LocalStorage persistence and cart restoration.
-- Checkout form validation and local demo confirmation.
-- Accessible semantic markup and responsive layouts.
-- Testing, documentation, and deployment of the `public/` directory.
+**Bao gồm**
+- Trang chủ giới thiệu và danh mục sản phẩm có khả năng hiển thị thích ứng.
+- Lọc sản phẩm theo danh mục và hiển thị chi tiết sản phẩm.
+- Thêm sản phẩm, cập nhật số lượng và xóa sản phẩm khỏi giỏ hàng.
+- Tính tổng phụ giỏ hàng và tóm tắt đơn hàng.
+- Lưu giỏ hàng bằng LocalStorage và khôi phục dữ liệu.
+- Kiểm tra biểu mẫu thanh toán và hiển thị xác nhận mô phỏng tại trình duyệt.
+- HTML ngữ nghĩa, hỗ trợ khả năng tiếp cận và bố cục thích ứng.
+- Kiểm thử, tài liệu và triển khai thư mục `public/`.
 
-**Excluded**
-- Real payment processing.
-- Server-side order creation or customer data storage.
-- Customer accounts and authentication.
-- Admin dashboard and product management.
-- Cloud image upload.
-- Production delivery, inventory, tax, and shipping integrations.
+**Không bao gồm**
+- Xử lý thanh toán thật.
+- Tạo đơn hàng phía máy chủ hoặc lưu dữ liệu khách hàng trên máy chủ.
+- Tài khoản khách hàng và xác thực.
+- Trang quản trị và quản lý sản phẩm.
+- Tải hình ảnh lên cloud.
+- Tích hợp giao hàng, tồn kho, thuế và vận chuyển trong môi trường thực tế.
 
-Phase 1 checkout is a frontend demonstration only. It must not imply that a real order or payment has been submitted.
+Quy trình thanh toán trong Giai đoạn 1 chỉ là mô phỏng frontend. Hệ thống không được khiến khách hàng hiểu nhầm rằng đơn hàng hoặc khoản thanh toán thật đã được gửi đi.
 
-### 3.2 Phase 2 — Supabase integration
+### 3.2. Giai đoạn 2 — Tích hợp Supabase
 
-Planned capabilities, subject to a separate design and security review:
-- Supabase Database for products, categories, customer profiles, orders, and order items.
-- Supabase Storage for product and category images.
-- Authentication if customer accounts are introduced.
-- Row Level Security (RLS) and least-privilege policies.
-- Server-side or trusted-backend validation for order creation and sensitive operations.
+Các chức năng dự kiến, sẽ được thiết kế và rà soát bảo mật riêng:
+- Supabase Database để lưu sản phẩm, danh mục, hồ sơ khách hàng, đơn hàng và chi tiết đơn hàng.
+- Supabase Storage để lưu hình ảnh sản phẩm và danh mục.
+- Xác thực nếu triển khai tài khoản khách hàng.
+- Row Level Security (RLS) và chính sách quyền tối thiểu cần thiết.
+- Kiểm tra dữ liệu tạo đơn hàng và các thao tác nhạy cảm ở phía máy chủ hoặc backend đáng tin cậy.
 
-The Supabase service-role key must never be exposed in browser code. Client-side validation is for usability and is not a security boundary.
+Tuyệt đối không để lộ Supabase service-role key trong mã trình duyệt. Kiểm tra dữ liệu phía client nhằm cải thiện trải nghiệm, không phải ranh giới bảo mật.
 
-## 4. Actors
+## 4. Các tác nhân
 
-| Actor | Description |
+| Tác nhân | Mô tả |
 |---|---|
-| Guest customer | Browses products, manages a cart, and completes the Phase 1 demo checkout. |
-| Future registered customer | Phase 2 actor; may manage profile and view their own orders after authentication is designed. |
-| Future administrator | Phase 2 actor; may manage catalogue data through an authorized management interface. |
+| Khách hàng vãng lai | Duyệt sản phẩm, quản lý giỏ hàng và hoàn thành quy trình thanh toán mô phỏng ở Giai đoạn 1. |
+| Khách hàng đã đăng ký trong tương lai | Tác nhân của Giai đoạn 2; có thể quản lý hồ sơ và xem đơn hàng của chính mình sau khi thiết kế xác thực. |
+| Quản trị viên trong tương lai | Tác nhân của Giai đoạn 2; có thể quản lý dữ liệu danh mục thông qua giao diện quản trị được phân quyền. |
 
-Phase 1 has no authentication or role-based access control.
+Giai đoạn 1 không có xác thực hoặc kiểm soát truy cập theo vai trò.
 
-## 5. Functional Requirements
+## 5. Yêu cầu chức năng
 
-### 5.1 Brand and navigation
+### 5.1. Thương hiệu và điều hướng
 
-| ID | Requirement | Acceptance criteria |
+| ID | Yêu cầu | Tiêu chí nghiệm thu |
 |---|---|---|
-| FR-01 | Display the site header and primary navigation. | Navigation links lead to the correct sections/pages; mobile navigation remains usable. |
-| FR-02 | Display a hero/banner section with a primary call to action. | CTA leads to the menu or ordering area. |
-| FR-03 | Present brand advantages. | The section displays four clear selling points. |
-| FR-04 | Present combo offers (S/M/L). | Each offer shows its name, contents/description, and price. |
-| FR-05 | Present pizza categories/types. | Category selection is clear and can lead to the relevant catalogue filter. |
-| FR-06 | Provide a contact form. | Required fields are validated and feedback is accessible; no data is sent to a server in Phase 1. |
-| FR-07 | Display footer information. | Footer contains relevant navigation and brand/contact information. |
+| FR-01 | Hiển thị phần đầu trang và thanh điều hướng chính. | Các liên kết dẫn đến đúng khu vực/trang; điều hướng trên điện thoại vẫn dễ sử dụng. |
+| FR-02 | Hiển thị khu vực nổi bật/ảnh bìa với lời kêu gọi hành động chính. | Nút hành động dẫn đến thực đơn hoặc khu vực đặt hàng. |
+| FR-03 | Giới thiệu các lợi thế của thương hiệu. | Khu vực này hiển thị bốn điểm nổi bật rõ ràng. |
+| FR-04 | Giới thiệu các ưu đãi combo (S/M/L). | Mỗi ưu đãi hiển thị tên, thành phần/mô tả và giá. |
+| FR-05 | Giới thiệu các danh mục/loại pizza. | Việc chọn danh mục rõ ràng và có thể dẫn đến bộ lọc tương ứng trong danh mục sản phẩm. |
+| FR-06 | Cung cấp biểu mẫu liên hệ. | Các trường bắt buộc được kiểm tra và phản hồi có thể tiếp cận; Giai đoạn 1 không gửi dữ liệu lên máy chủ. |
+| FR-07 | Hiển thị chân trang. | Chân trang có điều hướng liên quan và thông tin thương hiệu/liên hệ. |
 
-### 5.2 Catalogue and cart
+### 5.2. Danh mục sản phẩm và giỏ hàng
 
-| ID | Requirement | Acceptance criteria |
+| ID | Yêu cầu | Tiêu chí nghiệm thu |
 |---|---|---|
-| FR-08 | Display the product catalogue. | Each product card shows at least name, image, price, and an ordering action. |
-| FR-09 | Display product details. | A customer can inspect product description, image, price, and relevant options. |
-| FR-10 | Filter products by category. | Selecting a category displays matching products; an all-products option restores the full list. |
-| FR-11 | Add a product to the cart. | The selected product is added; an existing cart line is updated according to the product identity and selected options. |
-| FR-12 | Change cart quantity. | Quantity changes update line totals and order subtotal; quantity cannot be less than one. |
-| FR-13 | Remove a cart item. | The selected line is removed and totals are recalculated. |
-| FR-14 | Display cart summary. | The cart shows item quantities, line totals, subtotal, and empty-cart state. |
-| FR-15 | Complete the Phase 1 checkout demo. | Valid input produces a clear local confirmation; invalid input is rejected with field-level feedback. |
-| FR-16 | Persist cart data in LocalStorage. | Cart changes are saved and can be read after a page reload. |
-| FR-17 | Restore the cart on application startup. | A valid saved cart is restored; missing or malformed saved data is handled safely without breaking the page. |
-| FR-18 | Validate user input. | Required fields, formats, and length constraints are checked; errors are associated with the relevant fields. |
+| FR-08 | Hiển thị danh mục sản phẩm. | Mỗi thẻ sản phẩm hiển thị tối thiểu tên, hình ảnh, giá và thao tác đặt hàng. |
+| FR-09 | Hiển thị chi tiết sản phẩm. | Khách hàng có thể xem mô tả, hình ảnh, giá và các tùy chọn liên quan. |
+| FR-10 | Lọc sản phẩm theo danh mục. | Chọn một danh mục sẽ hiển thị các sản phẩm phù hợp; tùy chọn xem tất cả khôi phục toàn bộ danh sách. |
+| FR-11 | Thêm sản phẩm vào giỏ hàng. | Sản phẩm được chọn được thêm vào; nếu dòng sản phẩm đã tồn tại thì cập nhật theo định danh sản phẩm và các tùy chọn đã chọn. |
+| FR-12 | Thay đổi số lượng trong giỏ hàng. | Thay đổi số lượng cập nhật thành tiền từng dòng và tổng phụ; số lượng không được nhỏ hơn một. |
+| FR-13 | Xóa sản phẩm khỏi giỏ hàng. | Dòng được chọn bị xóa và các khoản tổng được tính lại. |
+| FR-14 | Hiển thị tóm tắt giỏ hàng. | Giỏ hàng hiển thị số lượng, thành tiền từng dòng, tổng phụ và trạng thái giỏ hàng trống. |
+| FR-15 | Hoàn thành quy trình thanh toán mô phỏng Giai đoạn 1. | Dữ liệu hợp lệ tạo xác nhận cục bộ rõ ràng; dữ liệu không hợp lệ bị từ chối kèm phản hồi tại từng trường. |
+| FR-16 | Lưu dữ liệu giỏ hàng trong LocalStorage. | Thay đổi giỏ hàng được lưu và có thể đọc lại sau khi tải lại trang. |
+| FR-17 | Khôi phục giỏ hàng khi ứng dụng khởi động. | Giỏ hàng đã lưu hợp lệ được khôi phục; dữ liệu bị thiếu hoặc sai định dạng được xử lý an toàn, không làm hỏng trang. |
+| FR-18 | Kiểm tra dữ liệu người dùng nhập. | Kiểm tra trường bắt buộc, định dạng và giới hạn độ dài; lỗi được liên kết với trường tương ứng. |
 
-### 5.3 Phase 2 requirements (planned)
+### 5.3. Yêu cầu Giai đoạn 2 (dự kiến)
 
-| ID | Requirement | Acceptance criteria |
+| ID | Yêu cầu | Tiêu chí nghiệm thu |
 |---|---|---|
-| FR-19 | Persist submitted orders in the cloud. | An order is stored only after trusted validation and an authorized backend operation. |
-| FR-20 | Manage customer profiles. | Authenticated customers can access only their own permitted profile data. |
-| FR-21 | Store and serve catalogue images. | Images are served from appropriately configured storage with safe access policies. |
-| FR-22 | Manage catalogue data. | Authorized administrators can create, update, and deactivate products/categories. |
+| FR-19 | Lưu đơn hàng đã gửi lên cloud. | Đơn hàng chỉ được lưu sau khi backend đáng tin cậy kiểm tra hợp lệ và thực hiện thao tác được phân quyền. |
+| FR-20 | Quản lý hồ sơ khách hàng. | Khách hàng đã xác thực chỉ có thể truy cập dữ liệu hồ sơ của chính mình trong phạm vi được cấp quyền. |
+| FR-21 | Lưu trữ và cung cấp hình ảnh danh mục. | Hình ảnh được cung cấp từ hệ thống lưu trữ có chính sách truy cập an toàn, cấu hình phù hợp. |
+| FR-22 | Quản lý dữ liệu danh mục. | Quản trị viên được phân quyền có thể tạo, cập nhật và ngừng kinh doanh sản phẩm/danh mục. |
 
-FR-19 to FR-22 are not Phase 1 acceptance requirements.
+FR-19 đến FR-22 không thuộc tiêu chí nghiệm thu của Giai đoạn 1.
 
-## 6. Business Rules
+## 6. Quy tắc nghiệp vụ
 
-1. A cart line must reference a valid product identifier.
-2. Cart quantity must be a positive integer.
-3. A product price used in a cart/order calculation must be a valid non-negative amount.
-4. Line total = unit price × quantity.
-5. Subtotal = sum of all line totals.
-6. Changing quantity or removing a line must recalculate the summary.
-7. The cart must have a defined empty state.
-8. LocalStorage content is untrusted input: validate its shape and values before using it.
-9. The browser is not an authority for final prices or order acceptance in Phase 2; the trusted backend must revalidate product availability and prices.
-10. Phase 1 must clearly label checkout as a demonstration and must not collect or retain real payment credentials.
+1. Mỗi dòng trong giỏ hàng phải tham chiếu đến một mã định danh sản phẩm hợp lệ.
+2. Số lượng trong giỏ hàng phải là số nguyên dương.
+3. Giá sản phẩm dùng để tính giỏ hàng/đơn hàng phải là giá trị hợp lệ, không âm.
+4. Thành tiền từng dòng = đơn giá × số lượng.
+5. Tổng phụ = tổng thành tiền của tất cả các dòng.
+6. Khi thay đổi số lượng hoặc xóa một dòng, phần tóm tắt phải được tính lại.
+7. Giỏ hàng phải có trạng thái rỗng được xác định rõ.
+8. Dữ liệu LocalStorage là dữ liệu đầu vào không đáng tin cậy: phải kiểm tra cấu trúc và giá trị trước khi sử dụng.
+9. Trình duyệt không phải nguồn có thẩm quyền xác nhận giá cuối cùng hoặc chấp nhận đơn hàng trong Giai đoạn 2; backend đáng tin cậy phải kiểm tra lại tình trạng sản phẩm và giá.
+10. Giai đoạn 1 phải ghi rõ thanh toán chỉ là mô phỏng và không được thu thập hoặc lưu thông tin xác thực thanh toán thật.
 
-## 7. Non-functional Requirements
+## 7. Yêu cầu phi chức năng
 
-| ID | Quality attribute | Requirement |
+| ID | Thuộc tính chất lượng | Yêu cầu |
 |---|---|---|
-| NFR-01 | Responsive design | Support mobile, tablet, and desktop layouts without horizontal overflow in normal use. |
-| NFR-02 | Accessibility | Use semantic HTML, associated form labels, meaningful alt text, keyboard-operable controls, and visible focus states. |
-| NFR-03 | Performance | Optimize image dimensions/formats and avoid unnecessary JavaScript work and oversized assets. |
-| NFR-04 | Maintainability | Keep UI, business logic, persistence, and shared utilities in separate modules with clear responsibilities. |
-| NFR-05 | Testability | Business rules should be testable without requiring DOM rendering or a live backend wherever practical. |
-| NFR-06 | Reliability | Invalid or unavailable persisted data must not crash application startup. |
-| NFR-07 | Compatibility | Use browser features supported by current evergreen browsers; document any required feature support. |
-| NFR-08 | Security | Do not place secrets in frontend code; validate untrusted data and apply backend authorization in Phase 2. |
-| NFR-09 | Usability | Provide clear loading, empty, success, and error states where relevant. |
-| NFR-10 | Code quality | Apply SOLID, DRY, and design patterns pragmatically; avoid abstractions that add complexity without solving a real problem. |
+| NFR-01 | Thiết kế thích ứng | Hỗ trợ bố cục điện thoại, máy tính bảng và máy tính để bàn, không xuất hiện tràn ngang trong điều kiện sử dụng thông thường. |
+| NFR-02 | Khả năng tiếp cận | Sử dụng HTML ngữ nghĩa, nhãn biểu mẫu được liên kết, alt text có ý nghĩa, điều khiển dùng được bằng bàn phím và trạng thái focus dễ nhận biết. |
+| NFR-03 | Hiệu năng | Tối ưu kích thước/định dạng hình ảnh, tránh xử lý JavaScript không cần thiết và tài nguyên quá lớn. |
+| NFR-04 | Khả năng bảo trì | Tách giao diện, logic nghiệp vụ, lưu trữ và tiện ích dùng chung thành các module có trách nhiệm rõ ràng. |
+| NFR-05 | Khả năng kiểm thử | Khi khả thi, các quy tắc nghiệp vụ phải kiểm thử được mà không cần dựng DOM hoặc kết nối backend đang hoạt động. |
+| NFR-06 | Độ tin cậy | Dữ liệu lưu trữ không hợp lệ hoặc không khả dụng không được làm ứng dụng lỗi khi khởi động. |
+| NFR-07 | Tương thích | Sử dụng các tính năng trình duyệt được hỗ trợ bởi những trình duyệt evergreen hiện hành; ghi lại mọi yêu cầu hỗ trợ tính năng đặc biệt. |
+| NFR-08 | Bảo mật | Không đặt bí mật trong mã frontend; kiểm tra dữ liệu không đáng tin cậy và áp dụng phân quyền backend trong Giai đoạn 2. |
+| NFR-09 | Tính dễ sử dụng | Cung cấp trạng thái đang tải, rỗng, thành công và lỗi rõ ràng khi phù hợp. |
+| NFR-10 | Chất lượng mã nguồn | Áp dụng SOLID, DRY và mẫu thiết kế một cách thực tiễn; tránh các phần trừu tượng làm tăng độ phức tạp mà không giải quyết vấn đề thực tế. |
 
-## 8. Technical Constraints
+## 8. Ràng buộc kỹ thuật
 
-- Frontend: HTML5, CSS3, vanilla JavaScript (ES modules).
-- No frontend framework is required for Phase 1.
-- Static source and deployable website remain under `public/`.
-- Use Git for version control; repository default branch is currently `master`.
-- LocalStorage is the Phase 1 cart persistence mechanism.
-- Supabase is a planned Phase 2 integration, not a Phase 1 dependency.
+- Frontend: HTML5, CSS3, JavaScript thuần (ES Modules).
+- Giai đoạn 1 không yêu cầu framework frontend.
+- Mã nguồn tĩnh và website có thể triển khai phải nằm trong `public/`.
+- Sử dụng Git để quản lý phiên bản; nhánh mặc định của repository hiện tại là `master`.
+- LocalStorage là cơ chế lưu giỏ hàng trong Giai đoạn 1.
+- Supabase là tích hợp dự kiến ở Giai đoạn 2, không phải dependency của Giai đoạn 1.
 
-## 9. Definition of Done
+## 9. Định nghĩa hoàn thành (Definition of Done)
 
-A feature is complete when:
-1. Its acceptance criteria are met.
-2. It works in the agreed desktop and mobile layouts.
-3. Relevant edge cases and error states are handled.
-4. No new console errors are introduced.
-5. The code has been reviewed for responsibility boundaries, duplication, and dependency direction.
-6. Relevant tests or documented manual test cases pass.
-7. Documentation is updated where behavior or architecture changes.
-8. The change is committed with a clear, focused commit message.
+Một chức năng được xem là hoàn thành khi:
+1. Đáp ứng các tiêu chí nghiệm thu của chức năng đó.
+2. Hoạt động đúng trên bố cục máy tính và điện thoại đã thống nhất.
+3. Các trường hợp biên và trạng thái lỗi liên quan được xử lý.
+4. Không phát sinh lỗi mới trong console.
+5. Mã nguồn đã được rà soát về ranh giới trách nhiệm, mã lặp và hướng phụ thuộc.
+6. Các bài kiểm thử liên quan hoặc ca kiểm thử thủ công đã được ghi nhận đều đạt.
+7. Tài liệu được cập nhật khi hành vi hoặc kiến trúc thay đổi.
+8. Thay đổi được commit với thông điệp rõ ràng, tập trung.
 
-## 10. Open Decisions
+## 10. Các quyết định còn để ngỏ
 
-The following details will be finalized during UI and data design rather than guessed in code:
-- Exact product catalogue, product options, and prices.
-- Final brand colors, typography, and imagery.
-- Whether product detail uses a dedicated page, modal, or drawer.
-- Exact contact and checkout fields.
-- Phase 2 order workflow, authentication model, and RLS policies.
+Những chi tiết sau sẽ được chốt trong quá trình thiết kế giao diện và dữ liệu, không tự suy đoán khi lập trình:
+- Danh mục sản phẩm chính xác, tùy chọn sản phẩm và giá bán.
+- Màu sắc thương hiệu, kiểu chữ và hình ảnh cuối cùng.
+- Chi tiết sản phẩm sử dụng trang riêng, hộp thoại hay ngăn trượt.
+- Các trường thông tin chính xác trong biểu mẫu liên hệ và thanh toán.
+- Quy trình đơn hàng Giai đoạn 2, mô hình xác thực và chính sách RLS.
