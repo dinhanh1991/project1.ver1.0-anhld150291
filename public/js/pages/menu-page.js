@@ -1,4 +1,8 @@
 import { products, productCategories } from "../data/products.js";
+import { CartRepository } from "../repositories/CartRepository.js";
+import { CartService } from "../services/CartService.js";
+
+const cartService = new CartService(new CartRepository());
 
 const productGrid = document.querySelector("#product-grid");
 const categoryFilter = document.querySelector("#category-filter");
@@ -6,6 +10,7 @@ const sortSelect = document.querySelector("#sort-products");
 const resultCount = document.querySelector("#result-count");
 const emptyState = document.querySelector("#empty-state");
 const clearFilterButton = document.querySelector("#clear-filter");
+const cartFeedback = document.querySelector("#cart-feedback");
 
 const validCategoryIds = new Set(productCategories.map(category => category.id));
 const params = new URLSearchParams(window.location.search);
@@ -84,12 +89,22 @@ function createProductCard(product) {
   price.className = "catalog-product-price";
   price.textContent = currencyFormatter.format(product.price);
 
-  const action = document.createElement("a");
-  action.className = "catalog-product-link";
-  action.href = detailLink.href;
-  action.textContent = "Xem chi tiết";
+  const actions = document.createElement("div");
+  actions.className = "catalog-product-actions";
 
-  bottom.append(price, action);
+  const detailAction = document.createElement("a");
+  detailAction.className = "catalog-product-link";
+  detailAction.href = detailLink.href;
+  detailAction.textContent = "Xem chi tiết";
+
+  const addAction = document.createElement("button");
+  addAction.className = "catalog-product-add";
+  addAction.type = "button";
+  addAction.dataset.addProduct = product.id;
+  addAction.textContent = "Thêm +";
+
+  actions.append(detailAction, addAction);
+  bottom.append(price, actions);
   body.append(category, title, description, bottom);
   article.append(visual, body);
   return article;
@@ -129,6 +144,28 @@ categoryFilter.addEventListener("click", event => {
 });
 
 sortSelect.addEventListener("change", renderProducts);
+
+productGrid.addEventListener("click", event => {
+  const addButton = event.target.closest("[data-add-product]");
+  if (!addButton) return;
+
+  const product = products.find(item => item.id === addButton.dataset.addProduct);
+  const result = cartService.addProduct(product);
+  if (!result.success) {
+    cartFeedback.textContent = result.message;
+    cartFeedback.dataset.status = "error";
+    return;
+  }
+
+  document.querySelectorAll("[data-cart-count]").forEach(counter => {
+    counter.textContent = String(result.itemCount);
+  });
+  document.querySelectorAll(".header-cart").forEach(link => {
+    link.setAttribute("aria-label", "Giỏ hàng, hiện có " + result.itemCount + " sản phẩm");
+  });
+  cartFeedback.textContent = "Đã thêm " + product.name + " vào giỏ hàng.";
+  cartFeedback.dataset.status = "success";
+});
 clearFilterButton.addEventListener("click", () => {
   sortSelect.value = "recommended";
   setActiveCategory("all");
