@@ -3,18 +3,22 @@ export class CartService {
     this.cartRepository = cartRepository;
   }
 
-  addProduct(product) {
+  addProduct(product, quantity = 1) {
     if (!product || typeof product.id !== "string" || !product.id) {
       return { success: false, message: "Không thể thêm sản phẩm không hợp lệ." };
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      return { success: false, message: "Số lượng sản phẩm không hợp lệ." };
     }
 
     const items = this.cartRepository.getItems();
     const existingItem = items.find(item => item.productId === product.id);
 
     if (existingItem) {
-      existingItem.quantity += 1;
+      existingItem.quantity += quantity;
     } else {
-      items.push({ productId: product.id, quantity: 1 });
+      items.push({ productId: product.id, quantity });
     }
 
     const saved = this.cartRepository.saveItems(items);
