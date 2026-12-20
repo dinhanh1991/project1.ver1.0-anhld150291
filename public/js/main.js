@@ -1,3 +1,21 @@
+import { CartRepository } from "./repositories/CartRepository.js";
+import { CartService } from "./services/CartService.js";
+
+const cartService = new CartService(new CartRepository());
+
+function updateCartCount() {
+  const itemCount = cartService.getItemCount();
+  document.querySelectorAll("[data-cart-count]").forEach(counter => {
+    counter.textContent = String(itemCount);
+  });
+  document.querySelectorAll(".header-cart").forEach(link => {
+    link.setAttribute("aria-label", "Giỏ hàng, hiện có " + itemCount + " sản phẩm");
+  });
+}
+
+updateCartCount();
+window.addEventListener("storage", updateCartCount);
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 
