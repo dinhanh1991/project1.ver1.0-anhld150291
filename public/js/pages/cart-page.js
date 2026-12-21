@@ -75,8 +75,32 @@ function renderCart() {
         const priceElement = document.createElement("p");
         priceElement.textContent = `Đơn giá: ${formatCurrency(product.price)}`;
 
-        const quantityElement = document.createElement("p");
-        quantityElement.textContent = `Số lượng: ${quantity}`;
+        const quantityElement = document.createElement("div");
+        quantityElement.className = "cart-item-quantity";
+
+        const decreaseButton = document.createElement("button");
+        decreaseButton.type = "button";
+        decreaseButton.textContent = "−";
+        decreaseButton.dataset.cartAction = "decrease";
+        decreaseButton.dataset.productId = product.id;
+        decreaseButton.dataset.quantity = String(quantity);
+        decreaseButton.disabled = quantity <= 1;
+        decreaseButton.setAttribute("aria-label", `Giảm số lượng ${product.name}`);
+
+        const quantityValue = document.createElement("span");
+        quantityValue.textContent = String(quantity);
+        quantityValue.setAttribute("aria-label", `Số lượng ${quantity}`);
+
+        const increaseButton = document.createElement("button");
+        increaseButton.type = "button";
+        increaseButton.textContent = "+";
+        increaseButton.dataset.cartAction = "increase";
+        increaseButton.dataset.productId = product.id;
+        increaseButton.dataset.quantity = String(quantity);
+        increaseButton.disabled = quantity >= 99;
+        increaseButton.setAttribute("aria-label", `Tăng số lượng ${product.name}`);
+
+        quantityElement.append(decreaseButton, quantityValue, increaseButton);
 
         const lineTotalElement = document.createElement("p");
         lineTotalElement.textContent = `Thành tiền: ${formatCurrency(product.price * quantity)}`;
@@ -108,5 +132,30 @@ const currencyFormatter = new Intl.NumberFormat("vi-VN", {
 function formatCurrency(value) {
     return currencyFormatter.format(value);
 }
+
+cartItemsElement.addEventListener("click", event => {
+    const button = event.target.closest("button[data-cart-action]");
+    if (!button) return;
+
+    const action = button.dataset.cartAction;
+    const productId = button.dataset.productId;
+    const currentQuantity = Number(button.dataset.quantity);
+    const quantity = action === "increase"
+        ? currentQuantity + 1
+        : currentQuantity - 1;
+
+    const result = cartService.updateQuantity(productId, quantity);
+
+    if (!result.success) {
+        cartFeedbackElement.textContent = result.message;
+        return;
+    }
+
+    cartFeedbackElement.textContent = "Đã cập nhật số lượng sản phẩm.";
+    window.dispatchEvent(new CustomEvent("cart-updated", {
+        detail: { itemCount: result.itemCount }
+    }));
+    renderCart();
+});
 
 renderCart();

@@ -15,6 +15,7 @@ function updateCartCount() {
 
 updateCartCount();
 window.addEventListener("storage", updateCartCount);
+window.addEventListener("cart-updated", updateCartCount);
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
