@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kiểm tra và quản lý các sản phẩm bạn đã chọn tại 1Pizza 365.">
+    <meta name="theme-color" content="#C62828">
+    <title>CHECKOUT | 1Pizza 365</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+    </head>
+    <body data-page ="checkout">
+         <header class="site-header">
+            <div class="container header-inner">
+            <a class="brand" href="../index.html" aria-label="1Pizza 365 - Trang chủ"><span class="brand-mark" aria-hidden="true">1</span><span class="brand-name">PIZZA <strong>365</strong></span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Mở menu điều hướng</span></button>
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Điều hướng chính">
+                <a class="nav-link" href="../index.html">Trang chủ</a><a class="nav-link" href="./menu.html">Thực đơn</a><a class="nav-link" href="../index.html#combo">Combo</a><a class="nav-link" href="../index.html#gioi-thieu">Giới thiệu</a><a class="nav-link" href="../index.html#lien-he">Liên hệ</a>
+            </nav>
+            <a class="header-cart is-active" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm" aria-current="page"><span aria-hidden="true">🛒</span><span>Giỏ hàng</span><span class="cart-count" data-cart-count>0</span></a>
+            </div>
+        </header>
+
+        <main id="main-content" class="checkout-page">
+            <div class="container">
+
+                <nav class="checkout-breadcrumb" aria-label="Đường dẫn trang">
+                    <a href="../index.html">Trang chủ</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="./cart.html">Giỏ hàng</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Thanh toán</span>
+                </nav>
+
+                <section class="checkout-section">
+                    <h1>Thông tin thanh toán</h1>
+
+                    <div class="checkout-layout">
+
+                        <!-- Thông tin khách hàng -->
+                        <section class="checkout-customer">
+                            <h2>Thông tin giao hàng</h2>
+
+                            <form id="checkout-form">
+                                <!-- Bạn sẽ thiết kế các trường tại đây -->
+                            </form>
+                        </section>
+
+                        <!-- Tóm tắt đơn hàng -->
+                        <aside class="checkout-summary">
+                            <h2>Đơn hàng của bạn</h2>
+
+                            <div id="checkout-items">
+                                <!-- JavaScript sẽ render sản phẩm -->
+                            </div>
+
+                            <div class="checkout-total">
+                                <p>
+                                    Tạm tính:
+                                    <strong id="checkout-subtotal">0 ₫</strong>
+                                </p>
+
+                                <p>
+                                    Tổng cộng:
+                                    <strong id="checkout-total">0 ₫</strong>
+                                </p>
+                            </div>
+
+                            <button type="submit" form="checkout-form">
+                                Xác nhận đặt hàng
+                            </button>
+
+                            <a href="./cart.html">Quay lại giỏ hàng</a>
+                        </aside>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-brand"><a class="brand brand-light" href="../index.html"><span class="brand-mark">1</span><span class="brand-name">PIZZA <strong>365</strong></span></a><p>Một chiếc pizza, ngàn niềm vui.<br>Cùng bạn tận hưởng vị ngon mỗi ngày.</p></div>
+                <div><h2>Khám phá</h2><a href="../index.html">Trang chủ</a><a href="./menu.html">Thực đơn</a><a href="../index.html#combo">Combo</a></div>
+                <div><h2>Hỗ trợ</h2><a href="../index.html#lien-he">Liên hệ</a><a href="../index.html#lien-he">Gửi góp ý</a><a href="../index.html#gioi-thieu">Về 1Pizza 365</a></div>
+                <div><h2>Liên hệ với chúng tôi</h2><p>1Pizza 365</p><p>Website dự án học tập</p><p>Thông tin kinh doanh sẽ được cập nhật.</p></div>
+            </div>
+            <div class="container footer-bottom"><span>© 2026 1Pizza 365. Nội dung phục vụ mục đích học tập.</span><span>Thưởng thức trọn vị, sẻ chia trọn niềm vui.</span></div>
+ 
+        </footer>
+        <script type="module" src="../js/main.js"></script>
+        <script type="module" src="../js/checkout.js"></script>
+    </body>
+</html>
