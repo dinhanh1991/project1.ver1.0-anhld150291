@@ -49,7 +49,30 @@
                             <h2>Thông tin giao hàng</h2>
 
                             <form id="checkout-form">
-                                <!-- Bạn sẽ thiết kế các trường tại đây -->
+                                <div class="form-field">
+                                    <label for="contact-name">
+                                        Họ và tên
+                                    </label>
+                                    <input id="contact-name" name="name" type="text" placeholder="Họ và tên" autocomplete="name" maxlength="80" required aria-describedby="contact-name-error">
+                                    <small class="field-error" id="contact-name-error"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="contact-phone">Số điện thoại</label>
+                                    <input id="contact-phone" name="phone" type="tel" placeholder="Số điện thoại" autocomplete="tel" maxlength="20" required aria-describedby="contact-phone-error">
+                                    <small class="field-error" id="contact-phone-error"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="delivery-address">Địa chỉ giao hàng</label>
+                                    <input id="delivery-address" name="address" type="text" placeholder="Địa chỉ giao hàng" autocomplete="street-address" maxlength="255" required aria-describedby="delivery-address-error">
+                                    <small class="field-error" id="delivery-address-error"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="delivery-note">Ghi chú</label>
+                                    <textarea id="delivery-note" name="note" placeholder="Ghi chú cho đơn hàng (không bắt buộc)" maxlength="500"></textarea>
+                                </div>
                             </form>
                         </section>
 
