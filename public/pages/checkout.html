@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
     <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kiểm tra và quản lý các sản phẩm bạn đã chọn tại 1Pizza 365.">
+    <meta name="description" content="Cung cấp thông tin giao hàng và kiểm tra đơn hàng tại 1Pizza 365.">
     <meta name="theme-color" content="#C62828">
-    <title>CHECKOUT | 1Pizza 365</title>
+    <title>Thanh toán | 1Pizza 365</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,17 +14,19 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/checkout.css">
+    <link rel="stylesheet" href="../css/pages/checkout.css">
     </head>
-    <body data-page ="checkout">
-         <header class="site-header">
+    <body data-page="checkout">
+         <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+        <header class="site-header">
             <div class="container header-inner">
             <a class="brand" href="../index.html" aria-label="1Pizza 365 - Trang chủ"><span class="brand-mark" aria-hidden="true">1</span><span class="brand-name">PIZZA <strong>365</strong></span></a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Mở menu điều hướng</span></button>
             <nav class="primary-navigation" id="primary-navigation" aria-label="Điều hướng chính">
                 <a class="nav-link" href="../index.html">Trang chủ</a><a class="nav-link" href="./menu.html">Thực đơn</a><a class="nav-link" href="../index.html#combo">Combo</a><a class="nav-link" href="../index.html#gioi-thieu">Giới thiệu</a><a class="nav-link" href="../index.html#lien-he">Liên hệ</a>
             </nav>
-            <a class="header-cart is-active" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm" aria-current="page"><span aria-hidden="true">🛒</span><span>Giỏ hàng</span><span class="cart-count" data-cart-count>0</span></a>
+            <a class="header-cart" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm"><span aria-hidden="true">🛒</span><span>Giỏ hàng</span><span class="cart-count" data-cart-count>0</span></a>
             </div>
         </header>
 
@@ -50,16 +52,16 @@
 
                             <form id="checkout-form">
                                 <div class="form-field">
-                                    <label for="contact-name">
+                                    <label for="customer-name">
                                         Họ và tên
                                     </label>
-                                    <input id="contact-name" name="name" type="text" placeholder="Họ và tên" autocomplete="name" maxlength="80" required aria-describedby="contact-name-error">
+                                    <input id="customer-name" name="name" type="text" placeholder="Họ và tên" autocomplete="name" maxlength="80" required aria-describedby="customer-name-error">
                                     <small class="field-error" id="contact-name-error"></small>
                                 </div>
 
                                 <div class="form-field">
-                                    <label for="contact-phone">Số điện thoại</label>
-                                    <input id="contact-phone" name="phone" type="tel" placeholder="Số điện thoại" autocomplete="tel" maxlength="20" required aria-describedby="contact-phone-error">
+                                    <label for="customer-phone">Số điện thoại</label>
+                                    <input id="customer-phone" name="phone" type="tel" placeholder="Số điện thoại" autocomplete="tel" maxlength="20" required aria-describedby="customer-phone-error">
                                     <small class="field-error" id="contact-phone-error"></small>
                                 </div>
 
@@ -120,6 +122,6 @@
  
         </footer>
         <script type="module" src="../js/main.js"></script>
-        <script type="module" src="../js/checkout.js"></script>
+        <script type="module" src="../js/pages/checkout-page.js"></script>
     </body>
 </html>
