@@ -1,0 +1,112 @@
+import {products} from '../data/products.js';
+import {CartRepository} from '../repositories/CartRepository.js';
+import {CartService} from '../services/CartService.js';
+const cartRepository = new CartRepository();
+const cartService = new CartService(cartRepository);
+const cartItemsElement = document.querySelector("#cart-items");
+const cartContentElement = document.querySelector("#cart-content");
+const cartEmptyElement = document.querySelector("#cart-empty");
+const cartSubtotalElement = document.querySelector("#cart-subtotal");
+const cartTotalElement = document.querySelector("#cart-total");
+const cartFeedbackElement = document.querySelector("#cart-feedback");
+function getCartProducts() {
+    const cartItems = cartRepository.getItems();
+
+    return cartItems
+        .map(item => {
+            // 1. Tìm product trong products theo item.productId
+            const product = products.find(p => p.id === item.productId);
+
+            // 2. Nếu không tìm thấy product thì xử lý thế nào?
+            if (!product) {
+                return null ;
+            }
+
+            // 3. Trả về product kết hợp với quantity
+            return {
+                product,
+                quantity: item.quantity
+            };
+        })
+        .filter(item => item !== null);
+
+}
+function renderCart() {
+    const cartProducts = getCartProducts();
+
+    // 1. Kiểm tra giỏ hàng trống
+    if (cartProducts.length === 0) {
+        cartContentElement.hidden = true;
+        cartEmptyElement.hidden = false;
+        cartSubtotalElement.textContent = formatCurrency(0);
+        cartTotalElement.textContent = formatCurrency(0);
+        return;
+    }
+
+    cartContentElement.hidden = false;
+    cartEmptyElement.hidden = true;
+
+    // 2. Xóa nội dung hiển thị cũ
+    cartItemsElement.replaceChildren();
+
+    // 3. Duyệt qua cartProducts
+    let subtotal = 0;
+
+    for (const { product, quantity } of cartProducts) {
+        // 4. Tạo giao diện từng sản phẩm
+        const itemElement = document.createElement("article");
+        itemElement.className = "cart-item";
+
+        const visualElement = document.createElement("div");
+        visualElement.className = "cart-item-visual";
+        visualElement.setAttribute("role", "img");
+        visualElement.setAttribute("aria-label", product.visualLabel);
+        visualElement.textContent = product.visual;
+
+        const detailsElement = document.createElement("div");
+        detailsElement.className = "cart-item-details";
+
+        const nameElement = document.createElement("h3");
+        nameElement.textContent = product.name;
+
+        const descriptionElement = document.createElement("p");
+        descriptionElement.textContent = product.description;
+
+        const priceElement = document.createElement("p");
+        priceElement.textContent = `Đơn giá: ${formatCurrency(product.price)}`;
+
+        const quantityElement = document.createElement("p");
+        quantityElement.textContent = `Số lượng: ${quantity}`;
+
+        const lineTotalElement = document.createElement("p");
+        lineTotalElement.textContent = `Thành tiền: ${formatCurrency(product.price * quantity)}`;
+
+        detailsElement.append(
+            nameElement,
+            descriptionElement,
+            priceElement,
+            quantityElement,
+            lineTotalElement
+        );
+        itemElement.append(visualElement, detailsElement);
+        cartItemsElement.append(itemElement);
+
+        // 5. Tính và hiển thị tổng tiền
+        subtotal += product.price * quantity;
+    }
+
+    const formattedSubtotal = formatCurrency(subtotal);
+    cartSubtotalElement.textContent = formattedSubtotal;
+    cartTotalElement.textContent = formattedSubtotal;
+}
+
+const currencyFormatter = new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND"
+});
+
+function formatCurrency(value) {
+    return currencyFormatter.format(value);
+}
+
+renderCart();
