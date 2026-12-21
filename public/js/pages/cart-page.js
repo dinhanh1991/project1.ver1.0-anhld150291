@@ -105,12 +105,19 @@ function renderCart() {
         const lineTotalElement = document.createElement("p");
         lineTotalElement.textContent = `Thành tiền: ${formatCurrency(product.price * quantity)}`;
 
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Xóa sản phẩm";
+        removeButton.dataset.cartAction = "remove";
+        removeButton.dataset.productId = product.id;
+
         detailsElement.append(
             nameElement,
             descriptionElement,
             priceElement,
             quantityElement,
-            lineTotalElement
+            lineTotalElement,
+            removeButton
         );
         itemElement.append(visualElement, detailsElement);
         cartItemsElement.append(itemElement);
