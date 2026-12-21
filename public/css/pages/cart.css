@@ -29,9 +29,9 @@
     font-weight: 800;
 }
 /* Bố cục danh sách và tổng đơn hàng */
-#car-content{
+#cart-content {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
     gap: 28px;
 }
