@@ -146,19 +146,30 @@ cartItemsElement.addEventListener("click", event => {
 
     const action = button.dataset.cartAction;
     const productId = button.dataset.productId;
-    const currentQuantity = Number(button.dataset.quantity);
-    const quantity = action === "increase"
-        ? currentQuantity + 1
-        : currentQuantity - 1;
+    let result;
+    let successMessage;
 
-    const result = cartService.updateQuantity(productId, quantity);
+    if (action === "remove") {
+        result = cartService.removeProduct(productId);
+        successMessage = "Đã xóa sản phẩm khỏi giỏ hàng.";
+    } else {
+        const currentQuantity = Number(button.dataset.quantity);
+        const quantity = action === "increase"
+            ? currentQuantity + 1
+            : currentQuantity - 1;
+
+        result = cartService.updateQuantity(productId, quantity);
+        successMessage = action === "increase"
+            ? "Đã tăng số lượng sản phẩm."
+            : "Đã giảm số lượng sản phẩm.";
+    }
 
     if (!result.success) {
         cartFeedbackElement.textContent = result.message;
         return;
     }
 
-    cartFeedbackElement.textContent = "Đã cập nhật số lượng sản phẩm.";
+    cartFeedbackElement.textContent = successMessage;
     window.dispatchEvent(new CustomEvent("cart-updated", {
         detail: { itemCount: result.itemCount }
     }));
