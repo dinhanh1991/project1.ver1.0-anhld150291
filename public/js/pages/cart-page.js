@@ -1,8 +1,7 @@
 import {products} from '../data/products.js';
 import {CartRepository} from '../repositories/CartRepository.js';
 import {CartService} from '../services/CartService.js';
-const cartRepository = new CartRepository();
-const cartService = new CartService(cartRepository);
+const cartService = new CartService(new CartRepository());
 const cartItemsElement = document.querySelector("#cart-items");
 const cartContentElement = document.querySelector("#cart-content");
 const cartEmptyElement = document.querySelector("#cart-empty");
@@ -10,7 +9,7 @@ const cartSubtotalElement = document.querySelector("#cart-subtotal");
 const cartTotalElement = document.querySelector("#cart-total");
 const cartFeedbackElement = document.querySelector("#cart-feedback");
 function getCartProducts() {
-    const cartItems = cartRepository.getItems();
+    const cartItems = cartService.getItems();
 
     return cartItems
         .map(item => {

@@ -142,9 +142,12 @@ export class CartService {
     };
   }
 
+  getItems() {
+    return this.cartRepository.getItems();
+  }
+
   getItemCount() {
-    return this.cartRepository
-      .getItems()
+    return this.getItems()
       .reduce((total, item) => total + item.quantity, 0);
   }
 }
