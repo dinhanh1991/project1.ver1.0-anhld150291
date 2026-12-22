@@ -1,121 +1,142 @@
+/* ========================================
+   ORDER RESULT PAGE
+======================================== */
+
 .order-result-page {
-    min-height: 100vh;
+    display: grid;
+    min-height: 560px;
+    place-items: center;
+    padding-block: var(--space-8);
+    background:
+        radial-gradient(circle at 50% 0, rgba(255, 201, 40, 0.12), transparent 420px),
+        var(--color-surface);
+}
+
+.order-result-container {
     display: grid;
     place-items: center;
-    padding: 48px 24px;
-    background:
-        radial-gradient(circle at top, rgba(198, 40, 40, 0.08), transparent 360px),
-        var(--color-background);
 }
 
 .order-result-card {
-    width: min(560px, 100%);
-    padding: 48px;
+    width: min(640px, 100%);
+    padding: clamp(28px, 5vw, 48px);
     text-align: center;
-    background: var(--color-surface);
+    background: #fff;
     border: 1px solid var(--color-border);
-    border-radius: 24px;
-    box-shadow: 0 24px 64px rgba(44, 27, 27, 0.12);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
 }
 
 .order-result-icon {
-    width: 72px;
-    height: 72px;
     display: grid;
+    width: 68px;
+    height: 68px;
     place-items: center;
-    margin: 0 auto 24px;
+    margin: 0 auto 22px;
     color: #fff;
     background: var(--color-success);
     border-radius: 50%;
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 800;
     line-height: 1;
 }
 
 .order-result-card h1 {
-    margin-bottom: 12px;
+    margin: 0 0 12px;
     color: var(--color-text-primary);
-    font-size: clamp(28px, 5vw, 40px);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
 }
 
 .order-result-summary {
-    max-width: 460px;
+    max-width: 480px;
     margin: 0 auto 28px;
     color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .order-result-details {
-    margin: 0 0 32px;
+    margin: 0 0 30px;
     text-align: left;
     border-top: 1px solid var(--color-border);
 }
 
 .order-result-details div {
     display: grid;
-    grid-template-columns: minmax(100px, 150px) 1fr;
+    grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+    align-items: start;
     gap: 16px;
-    padding: 15px 4px;
+    padding: 16px 4px;
     border-bottom: 1px solid var(--color-border);
 }
 
 .order-result-details dt {
     color: var(--color-text-secondary);
+    font-size: 13px;
     font-weight: 600;
 }
 
 .order-result-details dd {
+    min-width: 0;
     margin: 0;
     color: var(--color-text-primary);
+    font-size: 14px;
     font-weight: 700;
     overflow-wrap: anywhere;
 }
 
 .order-result-action {
-    display: inline-flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    color: #fff;
-    background: var(--color-brand-primary);
-    border-radius: 999px;
-    font-weight: 800;
-    transition: transform 160ms ease, background 160ms ease;
+    min-width: 220px;
 }
 
-.order-result-action:hover {
-    background: var(--color-brand-primary-hover);
-    transform: translateY(-2px);
+.order-result-action:active {
+    transform: translateY(0) scale(0.98);
 }
 
-.order-result-action:focus-visible {
-    outline: 3px solid var(--color-brand-accent);
-    outline-offset: 3px;
-}
+/* Responsive */
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
     .order-result-page {
-        align-items: start;
-        padding: 24px 16px;
+        min-height: 0;
+        padding-block: var(--space-6);
     }
 
     .order-result-card {
-        padding: 32px 20px;
-        border-radius: 18px;
+        border-radius: var(--radius-md);
+    }
+
+    .order-result-details div {
+        grid-template-columns: minmax(105px, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .order-result-card {
+        padding: 26px 18px;
     }
 
     .order-result-icon {
-        width: 64px;
-        height: 64px;
-        font-size: 34px;
+        width: 58px;
+        height: 58px;
+        margin-bottom: 18px;
+        font-size: 30px;
+    }
+
+    .order-result-summary {
+        margin-bottom: 22px;
+        font-size: 13px;
     }
 
     .order-result-details div {
         grid-template-columns: 1fr;
         gap: 4px;
+        padding: 13px 2px;
     }
 
     .order-result-action {
         width: 100%;
+        min-width: 0;
     }
 }
