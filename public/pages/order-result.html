@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
@@ -27,7 +28,7 @@
                 <span class="brand-name">PIZZA <strong>365</strong></span>
             </a>
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            <button class="menu-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="primary-navigation">
                 <span class="menu-toggle-lines" aria-hidden="true"></span>
                 <span class="sr-only">Mở menu điều hướng</span>
             </button>
@@ -41,7 +42,7 @@
             </nav>
 
             <a class="header-cart" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm">
-                <span aria-hidden="true">🛒</span>
+                <i class="bi bi-cart3" aria-hidden="true"></i>
                 <span>Giỏ hàng</span>
                 <span class="cart-count" data-cart-count>0</span>
             </a>
@@ -51,7 +52,7 @@
     <main id="main-content" class="order-result-page">
         <div class="container order-result-container">
             <section class="order-result-card" aria-labelledby="order-result-title">
-                <div class="order-result-icon" aria-hidden="true">✓</div>
+                <div class="order-result-icon" aria-hidden="true"><i class="bi bi-check-circle-fill"></i></div>
                 <h1 id="order-result-title">Kết quả đơn hàng</h1>
                 <p id="order-result-summary" class="order-result-summary">
                     Thông tin đơn hàng sẽ được hiển thị bên dưới.

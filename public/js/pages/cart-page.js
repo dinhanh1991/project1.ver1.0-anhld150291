@@ -79,7 +79,7 @@ function renderCart() {
 
         const decreaseButton = document.createElement("button");
         decreaseButton.type = "button";
-        decreaseButton.textContent = "−";
+        decreaseButton.innerHTML = '<i class="bi bi-dash-lg" aria-hidden="true"></i>';
         decreaseButton.dataset.cartAction = "decrease";
         decreaseButton.dataset.productId = product.id;
         decreaseButton.dataset.quantity = String(quantity);
@@ -92,7 +92,7 @@ function renderCart() {
 
         const increaseButton = document.createElement("button");
         increaseButton.type = "button";
-        increaseButton.textContent = "+";
+        increaseButton.innerHTML = '<i class="bi bi-plus-lg" aria-hidden="true"></i>';
         increaseButton.dataset.cartAction = "increase";
         increaseButton.dataset.productId = product.id;
         increaseButton.dataset.quantity = String(quantity);
@@ -106,9 +106,11 @@ function renderCart() {
 
         const removeButton = document.createElement("button");
         removeButton.type = "button";
-        removeButton.textContent = "Xóa sản phẩm";
+        removeButton.innerHTML =
+            '<i class="bi bi-trash3" aria-hidden="true"></i> Xóa sản phẩm';
         removeButton.dataset.cartAction = "remove";
         removeButton.dataset.productId = product.id;
+        removeButton.setAttribute("aria-label", `Xóa ${product.name}`);
 
         detailsElement.append(
             nameElement,

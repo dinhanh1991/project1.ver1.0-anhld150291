@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
@@ -22,11 +23,11 @@
         <header class="site-header">
             <div class="container header-inner">
             <a class="brand" href="../index.html" aria-label="1Pizza 365 - Trang chủ"><span class="brand-mark" aria-hidden="true">1</span><span class="brand-name">PIZZA <strong>365</strong></span></a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Mở menu điều hướng</span></button>
+            <button class="menu-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Mở menu điều hướng</span></button>
             <nav class="primary-navigation" id="primary-navigation" aria-label="Điều hướng chính">
                 <a class="nav-link" href="../index.html">Trang chủ</a><a class="nav-link" href="./menu.html">Thực đơn</a><a class="nav-link" href="../index.html#combo">Combo</a><a class="nav-link" href="../index.html#gioi-thieu">Giới thiệu</a><a class="nav-link" href="../index.html#lien-he">Liên hệ</a>
             </nav>
-            <a class="header-cart" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm"><span aria-hidden="true">🛒</span><span>Giỏ hàng</span><span class="cart-count" data-cart-count>0</span></a>
+            <a class="header-cart" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm"><i class="bi bi-cart3" aria-hidden="true"></i><span>Giỏ hàng</span><span class="cart-count" data-cart-count>0</span></a>
             </div>
         </header>
 
@@ -52,27 +53,25 @@
 
                             <form id="checkout-form" novalidate>
                                 <div class="form-field">
-                                    <label for="customer-name">
-                                        Họ và tên
-                                    </label>
+                                    <label for="customer-name"><i class="bi bi-person" aria-hidden="true"></i> Họ và tên</label>
                                     <input id="customer-name" name="name" type="text" placeholder="Họ và tên" autocomplete="name" maxlength="80" required aria-describedby="customer-name-error">
                                     <small class="field-error" id="customer-name-error"></small>
                                 </div>
 
                                 <div class="form-field">
-                                    <label for="customer-phone">Số điện thoại</label>
+                                    <label for="customer-phone"><i class="bi bi-telephone" aria-hidden="true"></i> Số điện thoại</label>
                                     <input id="customer-phone" name="phone" type="tel" placeholder="Số điện thoại" autocomplete="tel" maxlength="20" required aria-describedby="customer-phone-error">
                                     <small class="field-error" id="customer-phone-error"></small>
                                 </div>
 
                                 <div class="form-field">
-                                    <label for="delivery-address">Địa chỉ giao hàng</label>
+                                    <label for="delivery-address"><i class="bi bi-geo-alt" aria-hidden="true"></i> Địa chỉ giao hàng</label>
                                     <input id="delivery-address" name="address" type="text" placeholder="Địa chỉ giao hàng" autocomplete="street-address" maxlength="255" required aria-describedby="delivery-address-error">
                                     <small class="field-error" id="delivery-address-error"></small>
                                 </div>
 
                                 <div class="form-field">
-                                    <label for="delivery-note">Ghi chú</label>
+                                    <label for="delivery-note"><i class="bi bi-chat-left-text" aria-hidden="true"></i> Ghi chú</label>
                                     <textarea id="delivery-note" name="note" placeholder="Ghi chú cho đơn hàng (không bắt buộc)" maxlength="500"></textarea>
                                 </div>
                             </form>

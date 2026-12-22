@@ -30,14 +30,17 @@ if (menuToggle && navigation) {
   menuToggle.addEventListener("click", () => {
     const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-    menuLabel.textContent = isExpanded ? "Mở menu điều hướng" : "Đóng menu điều hướng";
+    const label = isExpanded ? "Mở menu điều hướng" : "Đóng menu điều hướng";
+    if (menuLabel) menuLabel.textContent = label;
+    menuToggle.setAttribute("aria-label", label);
     navigation.classList.toggle("is-open", !isExpanded);
   });
   navigation.addEventListener("click", event => {
     if (event.target.closest("a")) {
       navigation.classList.remove("is-open");
       menuToggle.setAttribute("aria-expanded", "false");
-      menuLabel.textContent = "Mở menu điều hướng";
+      if (menuLabel) menuLabel.textContent = "Mở menu điều hướng";
+      menuToggle.setAttribute("aria-label", "Mở menu điều hướng");
     }
   });
 }

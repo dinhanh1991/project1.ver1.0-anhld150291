@@ -245,8 +245,8 @@
 }
 
 .cart-item-quantity button:hover:not(:disabled) {
-    color: var(--color-brand-primary);
-    background: var(--color-brand-accent-soft);
+    color: var(--color-text-primary);
+    background: #F1F1F1;
 }
 
 .cart-item-quantity button:disabled {
