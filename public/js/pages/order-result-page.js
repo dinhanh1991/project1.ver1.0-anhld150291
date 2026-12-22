@@ -9,15 +9,17 @@ const currencyFormatter = new Intl.NumberFormat("vi-VN", {
 });
 
 function addDetail(label, value) {
-    const detail = document.createElement("div");
+    const row = document.createElement("div");
+    row.className = "order-result-detail-row";
+
     const term = document.createElement("dt");
     term.textContent = label;
 
     const description = document.createElement("dd");
     description.textContent = value;
 
-    detail.append(term, description);
-    detailsElement.append(detail);
+    row.append(term, description);
+    detailsElement.append(row);
 }
 
 function getOrderFromSession(orderId) {
