@@ -206,17 +206,25 @@ checkoutForm.addEventListener("submit", event => {
         deliveryNote: deliveryNoteInput.value
     });
 
-    if (result.success) {
+    if (!result.success) {
+        checkoutFeedback.textContent = result.message;
+        checkoutFeedback.style.color = "var(--color-error)";
+        return;
+    }
+
+    // Đơn đã được lưu ở OrderRepository. Nếu sessionStorage lỗi,
+    // trang kết quả vẫn có thể tìm đơn bằng mã trên URL.
+    try {
         sessionStorage.setItem(
             "1pizza365_last_order",
             JSON.stringify(result.order)
         );
-        window.location.href = "./order-result.html";
-        return;
+    } catch {
+        // Không chặn điều hướng vì đơn hàng đã được lưu thành công.
     }
 
-    checkoutFeedback.textContent = result.message;
-    checkoutFeedback.style.color = "var(--color-error)";
+    window.location.href =
+        `./order-result.html?orderId=${encodeURIComponent(result.order.id)}`;
 });
 
 checkoutForm.addEventListener("input", () => {
