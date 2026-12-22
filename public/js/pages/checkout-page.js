@@ -48,6 +48,52 @@ function calculateSubtotal(cartProducts) {
         return total + item.product.price * item.quantity;
     }, 0);
 }
+/**
+ * Hiển thị danh sách sản phẩm trong đơn hàng.
+ * @param {{ product: object, quantity: number }[]} cartProducts
+ */
+function renderCheckoutItems(cartProducts) {
+    checkoutItemsElement.replaceChildren();
+
+    // Kiểm tra giỏ hàng trống
+    if (cartProducts.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "checkout-empty-message";
+        emptyMessage.textContent = "Giỏ hàng của bạn đang trống.";
+
+        checkoutItemsElement.append(emptyMessage);
+        return;
+    }
+
+    // Duyệt từng sản phẩm
+    for (const { product, quantity } of cartProducts) {
+        const itemElement = document.createElement("article");
+        itemElement.className = "checkout-item";
+
+        const nameElement = document.createElement("h3");
+        nameElement.textContent = product.name;
+
+        const quantityElement = document.createElement("p");
+        quantityElement.textContent = `Số lượng: ${quantity}`;
+
+        const priceElement = document.createElement("p");
+        priceElement.textContent =
+            `Đơn giá: ${formatCurrency(product.price)}`;
+
+        const totalElement = document.createElement("p");
+        totalElement.textContent =
+            `Thành tiền: ${formatCurrency(product.price * quantity)}`;
+
+        itemElement.append(
+            nameElement,
+            quantityElement,
+            priceElement,
+            totalElement
+        );
+
+        checkoutItemsElement.append(itemElement);
+    }
+}
 
 /**
  * Cập nhật tạm tính và tổng cộng trên giao diện Checkout.
@@ -55,6 +101,9 @@ function calculateSubtotal(cartProducts) {
  */
 function renderCheckoutTotal() {
     const cartProducts = getCheckoutProducts();
+
+    renderCheckoutItems(cartProducts);
+
     const subtotal = calculateSubtotal(cartProducts);
 
     checkoutSubtotalElement.textContent = formatCurrency(subtotal);
