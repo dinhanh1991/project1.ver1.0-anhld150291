@@ -1,13 +1,21 @@
 import { products } from "../data/products.js";
 import { CartRepository } from "../repositories/CartRepository.js";
 import { CartService } from "../services/CartService.js";
-// khới tạo service
-const cartService = new CartService(new CartRepository);
-// lấy các phản tử HTML
+import {
+    hasMinLength,
+    isRequired,
+    isValidVietnamesePhone
+} from "../utils/validation.js";
+
+// Khởi tạo service.
+const cartService = new CartService(new CartRepository());
+
+// Lấy các phần tử HTML.
 const checkoutItemsElement = document.querySelector("#checkout-items");
 const checkoutSubtotalElement = document.querySelector("#checkout-subtotal");
 const checkoutTotalElement = document.querySelector("#checkout-total");
 const checkoutForm = document.querySelector("#checkout-form");
+
 const customerNameInput = document.querySelector("#customer-name");
 const customerPhoneInput = document.querySelector("#customer-phone");
 const deliveryAddressInput = document.querySelector("#delivery-address");
@@ -15,24 +23,29 @@ const deliveryAddressInput = document.querySelector("#delivery-address");
 const customerNameError = document.querySelector("#customer-name-error");
 const customerPhoneError = document.querySelector("#customer-phone-error");
 const deliveryAddressError = document.querySelector("#delivery-address-error");
-
 const checkoutFeedback = document.querySelector("#checkout-feedback");
-// định dạng tiền tệ việt nam
+
+// Định dạng tiền tệ Việt Nam.
 const currencyFormatter = new Intl.NumberFormat("vi-VN", {
     style: "currency",
     currency: "VND"
 });
+
 function formatCurrency(value) {
     return currencyFormatter.format(value);
 }
-// 4. Kết hợp dữ liệu giỏ hàng với danh sách sản phẩm
+
+/**
+ * Kết hợp dữ liệu giỏ hàng với danh sách sản phẩm.
+ * Bỏ qua sản phẩm không còn tồn tại trong danh mục.
+ */
 function getCheckoutProducts() {
     const cartItems = cartService.getItems();
 
     return cartItems
         .map(item => {
             const product = products.find(
-                p => p.id === item.productId
+                currentProduct => currentProduct.id === item.productId
             );
 
             if (!product) {
@@ -57,6 +70,7 @@ function calculateSubtotal(cartProducts) {
         return total + item.product.price * item.quantity;
     }, 0);
 }
+
 /**
  * Hiển thị danh sách sản phẩm trong đơn hàng.
  * @param {{ product: object, quantity: number }[]} cartProducts
@@ -64,7 +78,6 @@ function calculateSubtotal(cartProducts) {
 function renderCheckoutItems(cartProducts) {
     checkoutItemsElement.replaceChildren();
 
-    // Kiểm tra giỏ hàng trống
     if (cartProducts.length === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.className = "checkout-empty-message";
@@ -74,7 +87,6 @@ function renderCheckoutItems(cartProducts) {
         return;
     }
 
-    // Duyệt từng sản phẩm
     for (const { product, quantity } of cartProducts) {
         const itemElement = document.createElement("article");
         itemElement.className = "checkout-item";
@@ -105,7 +117,7 @@ function renderCheckoutItems(cartProducts) {
 }
 
 /**
- * Cập nhật tạm tính và tổng cộng trên giao diện Checkout.
+ * Cập nhật tạm tính và tổng cộng.
  * Hiện tại dự án chưa áp dụng phí giao hàng.
  */
 function renderCheckoutTotal() {
@@ -118,6 +130,75 @@ function renderCheckoutTotal() {
     checkoutSubtotalElement.textContent = formatCurrency(subtotal);
     checkoutTotalElement.textContent = formatCurrency(subtotal);
 }
+
+function setFieldError(input, errorElement, message) {
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    errorElement.textContent = message;
+}
+
+function validateCheckoutForm() {
+    let isValid = true;
+
+    const name = customerNameInput.value;
+    const phone = customerPhoneInput.value;
+    const address = deliveryAddressInput.value;
+
+    const nameError = !isRequired(name)
+        ? "Vui lòng nhập họ và tên."
+        : !hasMinLength(name, 2)
+            ? "Họ và tên phải có ít nhất 2 ký tự."
+            : "";
+
+    const phoneError = !isRequired(phone)
+        ? "Vui lòng nhập số điện thoại."
+        : !isValidVietnamesePhone(phone)
+            ? "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0."
+            : "";
+
+    const addressError = !isRequired(address)
+        ? "Vui lòng nhập địa chỉ giao hàng."
+        : !hasMinLength(address, 5)
+            ? "Địa chỉ giao hàng phải có ít nhất 5 ký tự."
+            : "";
+
+    setFieldError(customerNameInput, customerNameError, nameError);
+    setFieldError(customerPhoneInput, customerPhoneError, phoneError);
+    setFieldError(deliveryAddressInput, deliveryAddressError, addressError);
+
+    isValid = !nameError && !phoneError && !addressError;
+
+    if (!isValid) {
+        checkoutForm.querySelector('[aria-invalid="true"]')?.focus();
+    }
+
+    return isValid;
+}
+
+checkoutForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (getCheckoutProducts().length === 0) {
+        checkoutFeedback.textContent =
+            "Giỏ hàng đang trống. Vui lòng quay lại thực đơn để chọn sản phẩm.";
+        checkoutFeedback.style.color = "var(--color-error)";
+        return;
+    }
+
+    if (!validateCheckoutForm()) {
+        checkoutFeedback.textContent =
+            "Vui lòng kiểm tra lại các thông tin được đánh dấu.";
+        checkoutFeedback.style.color = "var(--color-error)";
+        return;
+    }
+
+    checkoutFeedback.textContent =
+        "Thông tin hợp lệ. Đây là bản thử nghiệm: đơn hàng chưa được gửi hoặc lưu lại.";
+    checkoutFeedback.style.color = "var(--color-success)";
+});
+
+checkoutForm.addEventListener("input", () => {
+    checkoutFeedback.textContent = "";
+});
 
 // Khởi tạo phần tổng tiền khi trang Checkout được tải.
 renderCheckoutTotal();
