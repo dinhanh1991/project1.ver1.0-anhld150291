@@ -8,6 +8,15 @@ const checkoutItemsElement = document.querySelector("#checkout-items");
 const checkoutSubtotalElement = document.querySelector("#checkout-subtotal");
 const checkoutTotalElement = document.querySelector("#checkout-total");
 const checkoutForm = document.querySelector("#checkout-form");
+const customerNameInput = document.querySelector("#customer-name");
+const customerPhoneInput = document.querySelector("#customer-phone");
+const deliveryAddressInput = document.querySelector("#delivery-address");
+
+const customerNameError = document.querySelector("#customer-name-error");
+const customerPhoneError = document.querySelector("#customer-phone-error");
+const deliveryAddressError = document.querySelector("#delivery-address-error");
+
+const checkoutFeedback = document.querySelector("#checkout-feedback");
 // định dạng tiền tệ việt nam
 const currencyFormatter = new Intl.NumberFormat("vi-VN", {
     style: "currency",

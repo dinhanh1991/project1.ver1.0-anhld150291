@@ -50,7 +50,7 @@
                         <section class="checkout-customer">
                             <h2>Thông tin giao hàng</h2>
 
-                            <form id="checkout-form">
+                            <form id="checkout-form" novalidate>
                                 <div class="form-field">
                                     <label for="customer-name">
                                         Họ và tên
@@ -76,6 +76,7 @@
                                     <textarea id="delivery-note" name="note" placeholder="Ghi chú cho đơn hàng (không bắt buộc)" maxlength="500"></textarea>
                                 </div>
                             </form>
+                            <p id="checkout-feedback" role="status" aria-live="polite"></p>
                         </section>
 
                         <!-- Tóm tắt đơn hàng -->
