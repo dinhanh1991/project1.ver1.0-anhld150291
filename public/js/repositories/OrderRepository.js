@@ -9,17 +9,39 @@ function getBrowserStorage() {
 }
 
 function isValidOrder(order) {
-  if (!order || typeof order !== "object") return false;
+  if (!order || typeof order !== "object" || Array.isArray(order)) return false;
 
-  const id = typeof order.id === "string"
-    ? order.id
-    : order.OrderId;
+  const requiredStringFields = [
+    "id",
+    "customerName",
+    "customerPhone",
+    "deliveryAddress"
+  ];
 
-  if (typeof id !== "string" || id.trim() === "") return false;
+  if (!requiredStringFields.every(field =>
+    typeof order[field] === "string" && order[field].trim() !== ""
+  )) {
+    return false;
+  }
 
-  // Dữ liệu mới dùng items; quantity được hỗ trợ để đọc dữ liệu cũ.
-  return Array.isArray(order.items)
-    || (Number.isInteger(order.quantity) && order.quantity > 0);
+  if (!Array.isArray(order.items) || order.items.length === 0) return false;
+
+  if (
+    typeof order.subtotal !== "number"
+    || !Number.isFinite(order.subtotal)
+    || order.subtotal < 0
+    || typeof order.total !== "number"
+    || !Number.isFinite(order.total)
+    || order.total < 0
+  ) {
+    return false;
+  }
+
+  if (typeof order.status !== "string" || order.status.trim() === "") {
+    return false;
+  }
+
+  return typeof order.createdAt === "string" && order.createdAt.trim() !== "";
 }
 
 export class OrderRepository {
