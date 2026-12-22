@@ -68,6 +68,19 @@ function isValidOrder(order) {
     return false;
   }
 
+  const calculatedSubtotal = order.items.reduce(
+    (sum, item) => sum + item.lineTotal,
+    0
+  );
+
+  if (
+    !Number.isFinite(calculatedSubtotal)
+    || order.subtotal !== calculatedSubtotal
+    || order.total !== order.subtotal
+  ) {
+    return false;
+  }
+
   if (typeof order.status !== "string" || order.status.trim() === "") {
     return false;
   }
