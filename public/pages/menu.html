@@ -48,6 +48,16 @@
           <div><p class="eyebrow">KHÁM PHÁ MÓN NGON</p><h2 id="catalog-title">Pizza của chúng tôi</h2></div>
           <p class="catalog-note">Dữ liệu sản phẩm và giá bán hiện dùng cho mục đích minh họa.</p>
         </div>
+        <div class="catalog-search">
+          <label for="search-products"><i class="bi bi-search" aria-hidden="true"></i> Tìm kiếm</label>
+          <div class="catalog-search-control">
+            <i class="bi bi-search catalog-search-icon" aria-hidden="true"></i>
+            <input id="search-products" name="search" type="search" placeholder="Tìm theo tên sản phẩm..." autocomplete="off">
+            <button id="clear-search" class="catalog-search-clear" type="button" aria-label="Xóa nội dung tìm kiếm" title="Xóa nội dung tìm kiếm" hidden>
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
         <div class="catalog-toolbar">
           <div class="category-filter" id="category-filter" role="group" aria-label="Lọc theo danh mục">
             <button class="category-filter-button is-active" type="button" data-category="all" aria-pressed="true">Tất cả</button>
@@ -72,7 +82,10 @@
         <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
         <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="false"></div>
         <div class="empty-state" id="empty-state" hidden>
-          <span aria-hidden="true">🍕</span><h3>Không tìm thấy pizza phù hợp</h3><p>Hãy thử chọn một danh mục khác để khám phá thêm.</p><button class="button button-primary" type="button" id="clear-filter">Xóa bộ lọc</button>
+          <i class="bi bi-search empty-state-icon" aria-hidden="true"></i>
+          <h3 id="empty-state-title">Không tìm thấy pizza phù hợp</h3>
+          <p id="empty-state-message">Hãy thử tìm kiếm hoặc chọn danh mục khác để khám phá thêm.</p>
+          <button class="button button-primary" type="button" id="clear-filter">Xóa bộ lọc</button>
         </div>
       </div>
     </section>

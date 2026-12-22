@@ -7,8 +7,12 @@ const cartService = new CartService(new CartRepository());
 const productGrid = document.querySelector("#product-grid");
 const categoryFilter = document.querySelector("#category-filter");
 const sortSelect = document.querySelector("#sort-products");
+const searchInput = document.querySelector("#search-products");
+const clearSearchButton = document.querySelector("#clear-search");
 const resultCount = document.querySelector("#result-count");
 const emptyState = document.querySelector("#empty-state");
+const emptyStateTitle = document.querySelector("#empty-state-title");
+const emptyStateMessage = document.querySelector("#empty-state-message");
 const clearFilterButton = document.querySelector("#clear-filter");
 const cartFeedback = document.querySelector("#cart-feedback");
 
@@ -16,6 +20,9 @@ const validCategoryIds = new Set(productCategories.map(category => category.id))
 const params = new URLSearchParams(window.location.search);
 const requestedCategory = params.get("category");
 let activeCategory = validCategoryIds.has(requestedCategory) ? requestedCategory : "all";
+let searchQuery = params.get("search") ?? "";
+
+searchInput.value = searchQuery;
 
 const currencyFormatter = new Intl.NumberFormat("vi-VN", {
   style: "currency",
@@ -24,9 +31,16 @@ const currencyFormatter = new Intl.NumberFormat("vi-VN", {
 });
 
 function getVisibleProducts() {
-  const filteredProducts = activeCategory === "all"
+  let filteredProducts = activeCategory === "all"
     ? [...products]
     : products.filter(product => product.category === activeCategory);
+
+  const normalizedQuery = normalizeSearch(searchQuery);
+  if (normalizedQuery) {
+    filteredProducts = filteredProducts.filter(product =>
+      normalizeSearch(product.name).includes(normalizedQuery)
+    );
+  }
 
   switch (sortSelect.value) {
     case "price-asc":
@@ -38,6 +52,15 @@ function getVisibleProducts() {
     default:
       return filteredProducts.sort((a, b) => a.sortOrder - b.sortOrder);
   }
+}
+
+function normalizeSearch(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase()
+    .trim();
 }
 
 function createProductCard(product) {
@@ -116,6 +139,16 @@ function renderProducts() {
   resultCount.textContent = "Đang hiển thị " + visibleProducts.length + " / " + products.length + " sản phẩm";
   emptyState.hidden = visibleProducts.length > 0;
   productGrid.hidden = visibleProducts.length === 0;
+  clearSearchButton.hidden = searchQuery.trim().length === 0;
+
+  if (visibleProducts.length === 0) {
+    emptyStateTitle.textContent = searchQuery.trim()
+      ? "Không tìm thấy sản phẩm"
+      : "Không tìm thấy pizza phù hợp";
+    emptyStateMessage.textContent = searchQuery.trim()
+      ? `Không có sản phẩm nào tên khớp với "${searchQuery.trim()}".`
+      : "Hãy thử tìm kiếm hoặc chọn danh mục khác để khám phá thêm.";
+  }
 }
 
 function setActiveCategory(categoryId, updateUrl = true) {
@@ -145,6 +178,25 @@ categoryFilter.addEventListener("click", event => {
 
 sortSelect.addEventListener("change", renderProducts);
 
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
+  const nextUrl = new URL(window.location.href);
+  if (searchQuery.trim()) nextUrl.searchParams.set("search", searchQuery);
+  else nextUrl.searchParams.delete("search");
+  window.history.replaceState({}, "", nextUrl);
+  renderProducts();
+});
+
+clearSearchButton.addEventListener("click", () => {
+  searchQuery = "";
+  searchInput.value = "";
+  const nextUrl = new URL(window.location.href);
+  nextUrl.searchParams.delete("search");
+  window.history.replaceState({}, "", nextUrl);
+  searchInput.focus();
+  renderProducts();
+});
+
 productGrid.addEventListener("click", event => {
   const addButton = event.target.closest("[data-add-product]");
   if (!addButton) return;
@@ -168,6 +220,11 @@ productGrid.addEventListener("click", event => {
 });
 clearFilterButton.addEventListener("click", () => {
   sortSelect.value = "recommended";
+  searchQuery = "";
+  searchInput.value = "";
+  const nextUrl = new URL(window.location.href);
+  nextUrl.searchParams.delete("search");
+  window.history.replaceState({}, "", nextUrl);
   setActiveCategory("all");
 });
 
