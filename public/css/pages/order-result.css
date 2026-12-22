@@ -1,0 +1,121 @@
+.order-result-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 48px 24px;
+    background:
+        radial-gradient(circle at top, rgba(198, 40, 40, 0.08), transparent 360px),
+        var(--color-background);
+}
+
+.order-result-card {
+    width: min(560px, 100%);
+    padding: 48px;
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(44, 27, 27, 0.12);
+}
+
+.order-result-icon {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 24px;
+    color: #fff;
+    background: var(--color-success);
+    border-radius: 50%;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.order-result-card h1 {
+    margin-bottom: 12px;
+    color: var(--color-text-primary);
+    font-size: clamp(28px, 5vw, 40px);
+}
+
+.order-result-summary {
+    max-width: 460px;
+    margin: 0 auto 28px;
+    color: var(--color-text-secondary);
+}
+
+.order-result-details {
+    margin: 0 0 32px;
+    text-align: left;
+    border-top: 1px solid var(--color-border);
+}
+
+.order-result-details div {
+    display: grid;
+    grid-template-columns: minmax(100px, 150px) 1fr;
+    gap: 16px;
+    padding: 15px 4px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.order-result-details dt {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.order-result-details dd {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.order-result-action {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    color: #fff;
+    background: var(--color-brand-primary);
+    border-radius: 999px;
+    font-weight: 800;
+    transition: transform 160ms ease, background 160ms ease;
+}
+
+.order-result-action:hover {
+    background: var(--color-brand-primary-hover);
+    transform: translateY(-2px);
+}
+
+.order-result-action:focus-visible {
+    outline: 3px solid var(--color-brand-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .order-result-page {
+        align-items: start;
+        padding: 24px 16px;
+    }
+
+    .order-result-card {
+        padding: 32px 20px;
+        border-radius: 18px;
+    }
+
+    .order-result-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 34px;
+    }
+
+    .order-result-details div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .order-result-action {
+        width: 100%;
+    }
+}

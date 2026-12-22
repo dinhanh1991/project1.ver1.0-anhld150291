@@ -9,15 +9,18 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/responsive.css">
-    <link rel="stylesheet" href="../css/pages/checkout.css">
+    <link rel="stylesheet" href="../css/pages/order-result.css">
 </head>
 <body data-page="order-result">
-    <main class="container" style="padding-block: 3rem;">
-        <section aria-labelledby="order-result-title">
+    <main class="order-result-page">
+        <section class="order-result-card" aria-labelledby="order-result-title">
+            <div class="order-result-icon" aria-hidden="true">✓</div>
             <h1 id="order-result-title">Kết quả đơn hàng</h1>
-            <p id="order-result-summary">Thông tin đơn hàng sẽ được hiển thị bên dưới.</p>
-            <dl id="order-result-details"></dl>
-            <a href="./menu.html">Tiếp tục mua hàng</a>
+            <p id="order-result-summary" class="order-result-summary">
+                Thông tin đơn hàng sẽ được hiển thị bên dưới.
+            </p>
+            <dl id="order-result-details" class="order-result-details"></dl>
+            <a class="order-result-action" href="./menu.html">Tiếp tục mua hàng</a>
         </section>
     </main>
     <script type="module" src="../js/pages/order-result-page.js"></script>
