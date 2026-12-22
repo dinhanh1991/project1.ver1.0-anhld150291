@@ -14,6 +14,17 @@ export class OrderService {
   }
 
   createOrder(customerInfo = {}) {
+    if (
+      !customerInfo ||
+      typeof customerInfo !== "object" ||
+      Array.isArray(customerInfo)
+    ) {
+      return {
+        success: false,
+        message: "Thông tin khách hàng không hợp lệ."
+      };
+    }
+
     const customerName = String(customerInfo.customerName ?? "").trim();
     const customerPhone = normalizePhone(customerInfo.customerPhone);
     const deliveryAddress = String(customerInfo.deliveryAddress ?? "").trim();
@@ -160,7 +171,14 @@ export class OrderService {
       createdAt
     });
 
-    const saved = this.orderRepository?.addOrder(order);
+    if (typeof this.orderRepository?.addOrder !== "function") {
+      return {
+        success: false,
+        message: "Chức năng lưu đơn hàng hiện không khả dụng."
+      };
+    }
+
+    const saved = this.orderRepository.addOrder(order);
 
     if (!saved) {
       return {
