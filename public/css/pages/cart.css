@@ -69,6 +69,33 @@
     font-size: 18px;
     font-weight: 800;
 }
+
+/* Nút chuyển sang trang thanh toán */
+.cart-checkout-link {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 0 18px;
+    color: #fff;
+    background: var(--color-brand-primary);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+.cart-checkout-link:hover {
+    color: #fff;
+    background: var(--color-brand-primary-hover);
+}
+
+.cart-checkout-link:focus-visible {
+    outline: 3px solid var(--color-brand-accent);
+    outline-offset: 3px;
+}
 /* Giỏ hàng trống */
 
 #cart-empty {
