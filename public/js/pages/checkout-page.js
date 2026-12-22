@@ -219,6 +219,13 @@ checkoutForm.addEventListener("submit", event => {
             "1pizza365_last_order",
             JSON.stringify(result.order)
         );
+        sessionStorage.setItem(
+            "1pizza365_last_order_cart_cleared",
+            JSON.stringify({
+                orderId: result.order.id,
+                cartCleared: result.cartCleared
+            })
+        );
     } catch {
         // Không chặn điều hướng vì đơn hàng đã được lưu thành công.
     }

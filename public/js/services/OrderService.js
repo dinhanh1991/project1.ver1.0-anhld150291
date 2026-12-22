@@ -37,6 +37,13 @@ export class OrderService {
       };
     }
 
+    if (customerName.length > 80) {
+      return {
+        success: false,
+        message: "Họ và tên không được vượt quá 80 ký tự."
+      };
+    }
+
     if (!isValidVietnamesePhone(customerPhone)) {
       return {
         success: false,
@@ -48,6 +55,13 @@ export class OrderService {
       return {
         success: false,
         message: "Địa chỉ giao hàng phải có ít nhất 5 ký tự."
+      };
+    }
+
+    if (deliveryAddress.length > 255) {
+      return {
+        success: false,
+        message: "Địa chỉ giao hàng không được vượt quá 255 ký tự."
       };
     }
 

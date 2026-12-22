@@ -26,6 +26,37 @@ function isValidOrder(order) {
 
   if (!Array.isArray(order.items) || order.items.length === 0) return false;
 
+  const itemsAreValid = order.items.every(item => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+
+    if (
+      typeof item.productId !== "string"
+      || !item.productId.trim()
+      || typeof item.name !== "string"
+      || !item.name.trim()
+    ) {
+      return false;
+    }
+
+    if (
+      typeof item.unitPrice !== "number"
+      || !Number.isFinite(item.unitPrice)
+      || item.unitPrice < 0
+      || typeof item.lineTotal !== "number"
+      || !Number.isFinite(item.lineTotal)
+      || item.lineTotal < 0
+      || !Number.isInteger(item.quantity)
+      || item.quantity < 1
+      || item.quantity > 99
+    ) {
+      return false;
+    }
+
+    return item.lineTotal === item.unitPrice * item.quantity;
+  });
+
+  if (!itemsAreValid) return false;
+
   if (
     typeof order.subtotal !== "number"
     || !Number.isFinite(order.subtotal)
