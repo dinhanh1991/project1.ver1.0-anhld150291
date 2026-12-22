@@ -37,3 +37,29 @@ function getCheckoutProducts() {
         })
         .filter(item => item !== null);
 }
+
+/**
+ * Tính tổng tiền các sản phẩm trong giỏ hàng.
+ * @param {{ product: { price: number }, quantity: number }[]} cartProducts
+ * @returns {number}
+ */
+function calculateSubtotal(cartProducts) {
+    return cartProducts.reduce((total, item) => {
+        return total + item.product.price * item.quantity;
+    }, 0);
+}
+
+/**
+ * Cập nhật tạm tính và tổng cộng trên giao diện Checkout.
+ * Hiện tại dự án chưa áp dụng phí giao hàng.
+ */
+function renderCheckoutTotal() {
+    const cartProducts = getCheckoutProducts();
+    const subtotal = calculateSubtotal(cartProducts);
+
+    checkoutSubtotalElement.textContent = formatCurrency(subtotal);
+    checkoutTotalElement.textContent = formatCurrency(subtotal);
+}
+
+// Khởi tạo phần tổng tiền khi trang Checkout được tải.
+renderCheckoutTotal();
