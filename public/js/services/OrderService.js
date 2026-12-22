@@ -13,7 +13,7 @@ export class OrderService {
     this.products = Array.isArray(products) ? products : [];
   }
 
-  createOrder(customerInfo = {}, cartItems) {
+  createOrder(customerInfo = {}) {
     const customerName = String(customerInfo.customerName ?? "").trim();
     const customerPhone = normalizePhone(customerInfo.customerPhone);
     const deliveryAddress = String(customerInfo.deliveryAddress ?? "").trim();
@@ -47,7 +47,16 @@ export class OrderService {
       };
     }
 
-    const items = cartItems ?? this.cartService?.getItems();
+    if (
+      typeof this.cartService?.getItems !== "function"
+    ) {
+      return {
+        success: false,
+        message: "Không thể truy xuất giỏ hàng."
+      };
+    }
+
+    const items = this.cartService.getItems();
 
     if (!Array.isArray(items) || items.length === 0) {
       return {
@@ -107,6 +116,14 @@ export class OrderService {
       }
 
       const lineTotal = product.price * item.quantity;
+
+      if (!Number.isFinite(lineTotal) || lineTotal < 0) {
+        return {
+          success: false,
+          message: "Không thể tính thành tiền cho sản phẩm."
+        };
+      }
+
       snapshotItems.push({
         productId: product.id,
         name: product.name,
@@ -120,6 +137,14 @@ export class OrderService {
       (total, item) => total + item.lineTotal,
       0
     );
+
+    if (!Number.isFinite(subtotal) || subtotal < 0) {
+      return {
+        success: false,
+        message: "Không thể tính tổng tiền đơn hàng."
+      };
+    }
+
     const total = subtotal;
     const createdAt = new Date().toISOString();
     const order = new Order({
@@ -146,7 +171,7 @@ export class OrderService {
 
     const cartCleared =
       typeof this.cartService?.clearCart === "function"
-      && this.cartService.clearCart().success === true;
+      && this.cartService.clearCart()?.success === true;
 
     return {
       success: true,

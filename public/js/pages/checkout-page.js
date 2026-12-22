@@ -1,6 +1,8 @@
 import { products } from "../data/products.js";
 import { CartRepository } from "../repositories/CartRepository.js";
+import { OrderRepository } from "../repositories/OrderRepository.js";
 import { CartService } from "../services/CartService.js";
+import { OrderService } from "../services/OrderService.js";
 import {
     hasMinLength,
     isRequired,
@@ -9,6 +11,11 @@ import {
 
 // Khởi tạo service.
 const cartService = new CartService(new CartRepository());
+const orderService = new OrderService(
+    new OrderRepository(),
+    cartService,
+    products
+);
 
 // Lấy các phần tử HTML.
 const checkoutItemsElement = document.querySelector("#checkout-items");
@@ -19,6 +26,7 @@ const checkoutForm = document.querySelector("#checkout-form");
 const customerNameInput = document.querySelector("#customer-name");
 const customerPhoneInput = document.querySelector("#customer-phone");
 const deliveryAddressInput = document.querySelector("#delivery-address");
+const deliveryNoteInput = document.querySelector("#delivery-note");
 
 const customerNameError = document.querySelector("#customer-name-error");
 const customerPhoneError = document.querySelector("#customer-phone-error");
@@ -191,9 +199,24 @@ checkoutForm.addEventListener("submit", event => {
         return;
     }
 
-    checkoutFeedback.textContent =
-        "Thông tin hợp lệ. Đây là bản thử nghiệm: đơn hàng chưa được gửi hoặc lưu lại.";
-    checkoutFeedback.style.color = "var(--color-success)";
+    const result = orderService.createOrder({
+        customerName: customerNameInput.value,
+        customerPhone: customerPhoneInput.value,
+        deliveryAddress: deliveryAddressInput.value,
+        deliveryNote: deliveryNoteInput.value
+    });
+
+    if (result.success) {
+        sessionStorage.setItem(
+            "1pizza365_last_order",
+            JSON.stringify(result.order)
+        );
+        window.location.href = "./order-result.html";
+        return;
+    }
+
+    checkoutFeedback.textContent = result.message;
+    checkoutFeedback.style.color = "var(--color-error)";
 });
 
 checkoutForm.addEventListener("input", () => {
