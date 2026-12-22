@@ -3,26 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Xem kết quả và thông tin đơn hàng tại 1Pizza 365.">
+    <meta name="theme-color" content="#C62828">
     <title>Kết quả đơn hàng | 1Pizza 365</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/pages/order-result.css">
+    <script type="module" src="../js/main.js"></script>
 </head>
 <body data-page="order-result">
-    <main class="order-result-page">
-        <section class="order-result-card" aria-labelledby="order-result-title">
-            <div class="order-result-icon" aria-hidden="true">✓</div>
-            <h1 id="order-result-title">Kết quả đơn hàng</h1>
-            <p id="order-result-summary" class="order-result-summary">
-                Thông tin đơn hàng sẽ được hiển thị bên dưới.
-            </p>
-            <dl id="order-result-details" class="order-result-details"></dl>
-            <a class="order-result-action" href="./menu.html">Tiếp tục mua hàng</a>
-        </section>
+    <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html" aria-label="1Pizza 365 - Trang chủ">
+                <span class="brand-mark" aria-hidden="true">1</span>
+                <span class="brand-name">PIZZA <strong>365</strong></span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+                <span class="menu-toggle-lines" aria-hidden="true"></span>
+                <span class="sr-only">Mở menu điều hướng</span>
+            </button>
+
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Điều hướng chính">
+                <a class="nav-link" href="../index.html">Trang chủ</a>
+                <a class="nav-link" href="./menu.html">Thực đơn</a>
+                <a class="nav-link" href="../index.html#combo">Combo</a>
+                <a class="nav-link" href="../index.html#gioi-thieu">Giới thiệu</a>
+                <a class="nav-link" href="../index.html#lien-he">Liên hệ</a>
+            </nav>
+
+            <a class="header-cart" href="./cart.html" aria-label="Giỏ hàng, hiện có 0 sản phẩm">
+                <span aria-hidden="true">🛒</span>
+                <span>Giỏ hàng</span>
+                <span class="cart-count" data-cart-count>0</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="main-content" class="order-result-page">
+        <div class="container order-result-container">
+            <section class="order-result-card" aria-labelledby="order-result-title">
+                <div class="order-result-icon" aria-hidden="true">✓</div>
+                <h1 id="order-result-title">Kết quả đơn hàng</h1>
+                <p id="order-result-summary" class="order-result-summary">
+                    Thông tin đơn hàng sẽ được hiển thị bên dưới.
+                </p>
+                <dl id="order-result-details" class="order-result-details"></dl>
+                <a class="button button-primary order-result-action" href="./menu.html">Tiếp tục mua hàng</a>
+            </section>
+        </div>
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand brand-light" href="../index.html">
+                    <span class="brand-mark" aria-hidden="true">1</span>
+                    <span class="brand-name">PIZZA <strong>365</strong></span>
+                </a>
+                <p>Một chiếc pizza, ngàn niềm vui.<br>Cùng bạn tận hưởng vị ngon mỗi ngày.</p>
+            </div>
+            <div>
+                <h2>Khám phá</h2>
+                <a href="../index.html">Trang chủ</a>
+                <a href="./menu.html">Thực đơn</a>
+                <a href="../index.html#combo">Combo</a>
+            </div>
+            <div>
+                <h2>Hỗ trợ</h2>
+                <a href="../index.html#lien-he">Liên hệ</a>
+                <a href="../index.html#lien-he">Gửi góp ý</a>
+                <a href="../index.html#gioi-thieu">Về 1Pizza 365</a>
+            </div>
+            <div>
+                <h2>Liên hệ với chúng tôi</h2>
+                <p>1Pizza 365</p>
+                <p>Website dự án học tập</p>
+                <p>Thông tin kinh doanh sẽ được cập nhật.</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 1Pizza 365. Nội dung phục vụ mục đích học tập.</span>
+            <span>Thưởng thức trọn vị, sẻ chia trọn niềm vui.</span>
+        </div>
+    </footer>
+
     <script type="module" src="../js/pages/order-result-page.js"></script>
 </body>
 </html>
