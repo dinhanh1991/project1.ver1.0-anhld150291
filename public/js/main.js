@@ -3,7 +3,8 @@ import { CartService } from "./services/CartService.js";
 import {
   hasMinLength,
   isRequired,
-  isValidEmail
+  isValidEmail,
+  isValidVietnamesePhone
 } from "./utils/validation.js";
 
 const cartService = new CartService(new CartRepository());
@@ -62,6 +63,14 @@ if (contactForm) {
         ? "Vui lòng nhập địa chỉ thư điện tử."
         : !isValidEmail(value)
           ? "Vui lòng nhập địa chỉ thư điện tử hợp lệ."
+          : ""
+    },
+    {
+      name: "phone",
+      validate: value => !isRequired(value)
+        ? "Vui lòng nhập số điện thoại."
+        : !isValidVietnamesePhone(value)
+          ? "Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 chữ số, bắt đầu bằng 0)."
           : ""
     },
     {
