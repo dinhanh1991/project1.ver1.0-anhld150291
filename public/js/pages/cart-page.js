@@ -58,9 +58,12 @@ function renderCart() {
 
         const visualElement = document.createElement("div");
         visualElement.className = "cart-item-visual";
-        visualElement.setAttribute("role", "img");
-        visualElement.setAttribute("aria-label", product.visualLabel);
-        visualElement.textContent = product.visual;
+        const imageElement = document.createElement("img");
+        imageElement.src = product.image;
+        imageElement.alt = product.imageAlt;
+        imageElement.loading = "lazy";
+        imageElement.decoding = "async";
+        visualElement.append(imageElement);
 
         const detailsElement = document.createElement("div");
         detailsElement.className = "cart-item-details";

@@ -70,6 +70,30 @@ export const products = [
     imageAlt: "Pizza Bốn Loại Phô Mai",
     badge: "",
     sortOrder: 6
+  },
+  {
+    id: "hawaiian",
+    name: "Pizza Hawaii",
+    description: "Thơm ngọt dứa, giăm bông, sốt cà chua và phô mai.",
+    price: 149000,
+    category: "meat",
+    categoryLabel: "Thịt",
+    image: "../assets/images/pizza-ga-pho-mai.jpg",
+    imageAlt: "Pizza Hawaii với dứa và giăm bông",
+    badge: "",
+    sortOrder: 7
+  },
+  {
+    id: "bacon",
+    name: "Pizza Bacon",
+    description: "Thịt bacon thơm mặn, sốt cà chua, hành tây và phô mai.",
+    price: 159000,
+    category: "meat",
+    categoryLabel: "Thịt",
+    image: "../assets/images/pizza-xuc-xich-cay.jpg",
+    imageAlt: "Pizza Bacon",
+    badge: "",
+    sortOrder: 8
   }
 ];
 
