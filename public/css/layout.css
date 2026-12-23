@@ -48,8 +48,9 @@
 .combo-section { background:#fff; }.combo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
 .combo-card { position:relative; overflow:hidden; background:#fff; border:1px solid var(--color-border); border-radius:var(--radius-md); box-shadow:0 8px 26px rgba(36,36,36,.04); }
 .combo-card-featured { border:2px solid var(--color-brand-primary); }.combo-popular { position:absolute; z-index:2; top:14px; right:14px; padding:6px 10px; color:var(--color-text-primary); background:var(--color-brand-accent); border-radius:999px; font-size:9px; font-weight:800; }
-.combo-card-visual { display:flex; min-height:150px; align-items:center; justify-content:center; gap:12px; background:linear-gradient(135deg,#FFF3C4,#FFE2D8); }
-.combo-card-visual span { font-size:68px; filter:drop-shadow(0 8px 8px rgba(0,0,0,.12)); }.combo-medium { background:linear-gradient(135deg,#FBE3B1,#F5B5A7); }.combo-large { background:linear-gradient(135deg,#E5EFD9,#F8E3B5); }
+.combo-card-visual { min-height:190px; aspect-ratio:16/9; overflow:hidden; background:var(--color-surface); }
+.combo-card-visual img { display:block; width:100%; height:100%; min-height:190px; object-fit:cover; object-position:center; }
+.combo-medium,.combo-large { background:var(--color-surface); }
 .combo-card-body { padding:22px; }.combo-size { color:var(--color-brand-primary); font-size:10px; font-weight:800; letter-spacing:.1em; }
 .combo-card-body h3 { margin:9px 0 7px; font-size:19px; }.combo-card-body p { min-height:44px; margin:0; color:var(--color-text-secondary); font-size:12px; line-height:1.7; }
 .combo-card-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; padding-top:16px; border-top:1px solid var(--color-border); }.combo-price { color:var(--color-brand-primary); font-size:13px; font-weight:800; }
