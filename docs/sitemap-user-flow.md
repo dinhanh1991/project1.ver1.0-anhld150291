@@ -122,7 +122,7 @@ Các liên kết Thực đơn và sản phẩm nổi bật điều hướng đ�
 1. Khách truy cập mở `index.html`.
 2. Khách xem sản phẩm nổi bật hoặc mở `pages/menu.html`.
 3. Khách lọc, tìm kiếm hoặc sắp xếp danh sách sản phẩm.
-4. Khách mở trang chi tiết sản phẩm với `productId) hợp lệ.
+4. Khách mở trang chi tiết sản phẩm với `productId` hợp lệ.
 5. Khách chọn số lượng và thêm sản phẩm vào giỏ.
 6. CartService kiểm tra thao tác và CartRepository lưu trạng thái giỏ trong LocalStorage.
 7. Khách mở giỏ hàng để kiểm tra, điều chỉnh số lượng hoặc xóa sản phẩm.
