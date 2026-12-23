@@ -52,7 +52,7 @@ Menu Điện thoại mở/đóng bằng nút có nhãn truy cập rõ ràng; cá
 │ [Combo S]                  [Combo M]                  [Combo L]            │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ THỰC ĐƠN PIZZA                                                             │
-│ [Tất cả] [Hải sản] [Thịt] [Rau củ] [Cay]                                   │
+│ [Tất cả] [Hải sản] [Thịt] [Gà] [Rau củ] [Cay]                                   │
 │ [Thẻ pizza]             [Thẻ pizza]             [Thẻ pizza]                │
 │ [Thẻ pizza]             [Thẻ pizza]             [Thẻ pizza]                │
 │                         [Xem toàn bộ thực đơn]                             │
@@ -61,7 +61,7 @@ Menu Điện thoại mở/đóng bằng nút có nhãn truy cập rõ ràng; cá
 │ [Ảnh thương hiệu]                         [Nội dung giới thiệu]            │
 ├────────────────────────────────────────────────────────────────────────────┤
 │ LIÊN HỆ                                                                    │
-│ [Thông tin cửa hàng]                     [Họ tên / Thư điện tử / Nội dung / Gửi]│
+│ [Thông tin cửa hàng]                     [Họ tên / Thư điện tử / Số điện thoại / Nội dung / Gửi]│
 ├────────────────────────────────────────────────────────────────────────────┤
 │ CHÂN TRANG                                                                 │
 └────────────────────────────────────────────────────────────────────────────┘
@@ -102,7 +102,8 @@ Menu Điện thoại mở/đóng bằng nút có nhãn truy cập rõ ràng; cá
 ├──────────────────────────────┤
 │ LIÊN HỆ                      │
 │ [Họ và tên]                  │
-│ [Thư điện tử]                      │
+│ [Thư điện tử]                │
+│ [Số điện thoại]              │
 │ [Nội dung]                   │
 │ [Gửi liên hệ]                │
 ├──────────────────────────────┤
@@ -119,7 +120,7 @@ Menu Điện thoại mở/đóng bằng nút có nhãn truy cập rõ ràng; cá
 ├────────────────────────────────────────────────────────────────────────────┤
 │ THỰC ĐƠN PIZZA                                                             │
 │ Khám phá các loại pizza của 1Pizza 365                                     │
-│ [Tất cả] [Hải sản] [Thịt] [Rau củ] [Cay]                                   │
+│ [Tất cả] [Hải sản] [Thịt] [Gà] [Rau củ] [Cay]                                   │
 │                                                                            │
 │ [Thẻ sản phẩm]       [Thẻ sản phẩm]       [Thẻ sản phẩm]                   │
 │ [Thẻ sản phẩm]       [Thẻ sản phẩm]       [Thẻ sản phẩm]                   │
@@ -303,7 +304,7 @@ Nếu không có kết quả hợp lệ, hiển thị **Không tìm thấy thôn
 
 ## 9. Biểu mẫu liên hệ
 
-Các trường hiển thị bằng tiếng Việt: **Họ và tên**, **Thư điện tử**, **Nội dung liên hệ**, nút **Gửi liên hệ**. Lỗi bắt buộc và lỗi định dạng email hiển thị ngay cạnh trường. Giai đoạn 1 chỉ phản hồi mô phỏng; không gửi email và không lưu lên đám mây.
+Các trường hiển thị bằng tiếng Việt: **Họ và tên**, **Thư điện tử**, **Số điện thoại**, **Nội dung liên hệ**, nút **Gửi liên hệ**. Lỗi bắt buộc và lỗi định dạng email hiển thị ngay cạnh trường. Giai đoạn 1 chỉ phản hồi mô phỏng; không gửi email và không lưu lên đám mây.
 
 ## 10. Quy tắc Responsive và khả năng truy cập
 
@@ -417,7 +418,7 @@ Trang chủ phải giúp khách nhận diện 1Pizza 365 ngay khi tải trang, h
 │  └────────────────┘  └────────────────┘  └────────────────┘                  │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │  MÓN NGON HÔM NAY                                         [Xem thực đơn]     │
-│  [Tất cả] [Hải sản] [Thịt] [Rau củ] [Cay]                                   │
+│  [Tất cả] [Hải sản] [Thịt] [Gà] [Rau củ] [Cay]                                   │
 │  ┌────────────────┐  ┌────────────────┐  ┌────────────────┐                  │
 │  │ ẢNH PIZZA      │  │ ẢNH PIZZA      │  │ ẢNH PIZZA      │                  │
 │  │ Tên pizza      │  │ Tên pizza      │  │ Tên pizza      │                  │
