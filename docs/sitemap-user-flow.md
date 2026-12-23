@@ -29,7 +29,7 @@ Website sử dụng HTML tĩnh, không cấu hình route kiểu SPA như `/menu`
 │
 └── Các trang trong /pages/
     ├── /pages/menu.html
-    │   ├── ?category=all|seafood|meat|vegetarian|spicy
+    │   ├── ?category=all|seafood|meat|chicken|vegetarian|spicy
     │   └── ?search={keyword}
     │
     ├── /pages/product.html?productId={id}
