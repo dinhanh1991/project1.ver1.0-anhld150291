@@ -6,8 +6,8 @@ export const products = [
     price: 159000,
     category: "seafood",
     categoryLabel: "Hải sản",
-    visual: "🍤",
-    visualLabel: "Minh họa pizza hải sản",
+    image: "../assets/images/pizza-hai-san-nhiet-doi.jpg",
+    imageAlt: "Pizza Hải Sản Nhiệt Đới",
     badge: "Bán chạy",
     sortOrder: 1
   },
@@ -18,8 +18,8 @@ export const products = [
     price: 149000,
     category: "meat",
     categoryLabel: "Thịt",
-    visual: "🥩",
-    visualLabel: "Minh họa pizza bò BBQ",
+    image: "../assets/images/pizza-bo-bbq.jpg",
+    imageAlt: "Pizza Bò BBQ",
     badge: "",
     sortOrder: 2
   },
@@ -30,8 +30,8 @@ export const products = [
     price: 139000,
     category: "chicken",
     categoryLabel: "Gà",
-    visual: "🍗",
-    visualLabel: "Minh họa pizza gà phô mai",
+    image: "../assets/images/pizza-ga-pho-mai.jpg",
+    imageAlt: "Pizza Gà Phô Mai",
     badge: "Mới",
     sortOrder: 3
   },
@@ -42,8 +42,8 @@ export const products = [
     price: 119000,
     category: "vegetarian",
     categoryLabel: "Rau củ",
-    visual: "🥦",
-    visualLabel: "Minh họa pizza rau củ",
+    image: "../assets/images/pizza-rau-cu.jpg",
+    imageAlt: "Pizza Rau Củ",
     badge: "",
     sortOrder: 4
   },
@@ -54,8 +54,8 @@ export const products = [
     price: 145000,
     category: "spicy",
     categoryLabel: "Cay",
-    visual: "🌶️",
-    visualLabel: "Minh họa pizza xúc xích cay",
+    image: "../assets/images/pizza-xuc-xich-cay.jpg",
+    imageAlt: "Pizza Xúc Xích Cay",
     badge: "",
     sortOrder: 5
   },
@@ -66,8 +66,8 @@ export const products = [
     price: 155000,
     category: "vegetarian",
     categoryLabel: "Rau củ",
-    visual: "🧀",
-    visualLabel: "Minh họa pizza bốn loại phô mai",
+    image: "../assets/images/pizza-bon-loai-pho-mai.jpg",
+    imageAlt: "Pizza Bốn Loại Phô Mai",
     badge: "",
     sortOrder: 6
   }

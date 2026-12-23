@@ -42,8 +42,12 @@ function createRelatedCard(relatedProduct) {
   visual.className = "related-card-visual";
   visual.style.setProperty("--related-background", categoryBackgrounds[relatedProduct.category] || "#FFF3C4");
   visual.setAttribute("role", "img");
-  visual.setAttribute("aria-label", relatedProduct.visualLabel);
-  visual.textContent = relatedProduct.visual;
+  const image = document.createElement("img");
+  image.src = relatedProduct.image;
+  image.alt = relatedProduct.imageAlt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  visual.append(image);
 
   const body = document.createElement("div");
   body.className = "related-card-body";
@@ -93,8 +97,13 @@ function showProduct(productData) {
 
   const visual = document.querySelector("#product-visual");
   visual.style.setProperty("--product-background", categoryBackgrounds[productData.category] || "#FFF3C4");
-  visual.setAttribute("aria-label", productData.visualLabel);
-  document.querySelector("#product-visual-icon").textContent = productData.visual;
+  const productImage = document.createElement("img");
+  productImage.className = "product-visual-image";
+  productImage.src = productData.image;
+  productImage.alt = productData.imageAlt;
+  productImage.loading = "eager";
+  productImage.decoding = "async";
+  document.querySelector("#product-visual-icon").replaceWith(productImage);
 
   const decreaseButton = document.querySelector("#decrease-quantity");
   const increaseButton = document.querySelector("#increase-quantity");

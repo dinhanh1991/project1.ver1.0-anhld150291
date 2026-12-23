@@ -74,13 +74,12 @@ function createProductCard(product) {
     product.category === "chicken" ? "linear-gradient(135deg,#FBE3B1,#E5A84B)" :
     product.category === "vegetarian" ? "linear-gradient(135deg,#C9DDBB,#658D56)" :
     "linear-gradient(135deg,#F6B5A7,#C94B35)");
-  visual.setAttribute("role", "img");
-  visual.setAttribute("aria-label", product.visualLabel);
-
-  const visualIcon = document.createElement("span");
-  visualIcon.setAttribute("aria-hidden", "true");
-  visualIcon.textContent = product.visual;
-  visual.append(visualIcon);
+  const productImage = document.createElement("img");
+  productImage.src = product.image;
+  productImage.alt = product.imageAlt;
+  productImage.loading = "lazy";
+  productImage.decoding = "async";
+  visual.append(productImage);
 
   if (product.badge) {
     const badge = document.createElement("small");
