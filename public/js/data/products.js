@@ -78,7 +78,7 @@ export const products = [
     price: 149000,
     category: "meat",
     categoryLabel: "Thịt",
-    image: "../assets/images/pizza-ga-pho-mai.jpg",
+    image: "../assets/images/pizza-hawaii.jpg",
     imageAlt: "Pizza Hawaii với dứa và giăm bông",
     badge: "",
     sortOrder: 7
@@ -90,7 +90,7 @@ export const products = [
     price: 159000,
     category: "meat",
     categoryLabel: "Thịt",
-    image: "../assets/images/pizza-xuc-xich-cay.jpg",
+    image: "../assets/images/pizza-bacon.jpg",
     imageAlt: "Pizza Bacon",
     badge: "",
     sortOrder: 8
