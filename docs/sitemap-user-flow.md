@@ -1,131 +1,179 @@
 # 1Pizza 365 — Sơ đồ trang và luồng người dùng
 
 - **Tài liệu:** Kiến trúc thông tin và luồng người dùng
-- **Phiên bản:** 1.0
-- **Trạng thái:** Đường cơ sở đã được phê duyệt cho Giai đoạn 1
+- **Phiên bản:** 1.1
+- **Trạng thái:** Mô tả luồng triển khai thực tế của Giai đoạn 1
 - **Tài liệu liên quan:** [Đặc tả yêu cầu](./requirements.md), [Kiến trúc phần mềm](./architecture.md), [Bản phác thảo giao diện](./wireframes.md)
 
-## 1. Các quyết định sản phẩm đã thống nhất
-
-Các quyết định sau đã được phê duyệt cho Giai đoạn 1:
+## 1. Các quyết định sản phẩm
 
 1. Trang chủ chứa phần giới thiệu thương hiệu, combo, các món nổi bật trong thực đơn và khu vực liên hệ.
-2. Giỏ hàng, Thanh toán và Kết quả đặt hàng là các trang riêng biệt.
-3. Chi tiết sản phẩm sử dụng một trang động, được xác định bằng `productId`.
+2. Giỏ hàng, Thanh toán và Kết quả đặt hàng là các trang HTML riêng.
+3. Chi tiết sản phẩm dùng chung một file HTML, nội dung được xác định bằng tham số `productId`.
 4. Khách hàng có thể đặt đơn hàng mô phỏng mà không cần đăng nhập.
-5. Giai đoạn 1 chỉ mô phỏng quy trình thanh toán; không tích hợp cloud hoặc gửi đơn hàng thật.
+5. Giai đoạn 1 chỉ mô phỏng quy trình đặt hàng trên trình duyệt; không gửi đơn hàng thật, không tích hợp thanh toán hoặc cloud backend.
 
-## 2. Sơ đồ trang
+## 2. Sơ đồ trang và đường dẫn file thực tế
+
+Website sử dụng HTML tĩnh, không cấu hình route kiểu SPA như `/menu`. Các đường dẫn dưới đây tính từ thư mục triển khai `public/`:
 
 ```text
 1Pizza 365
-├── Trang chủ (/)
-│   ├── Phần đầu trang / Điều hướng chính
-│   ├── Khu vực nổi bật
-│   ├── Lợi thế thương hiệu
-│   ├── Các combo nổi bật
-│   ├── Thực đơn pizza / Danh mục nổi bật
-│   ├── Giới thiệu / Câu chuyện thương hiệu
-│   ├── Biểu mẫu liên hệ
-│   └── Chân trang
-├── Thực đơn (/menu) [có thể dùng trang danh sách riêng]
-│   ├── Bộ lọc danh mục
-│   ├── Danh sách sản phẩm
-│   └── Thẻ sản phẩm
-├── Chi tiết sản phẩm (/product.html?productId={id})
-│   ├── Hình ảnh sản phẩm
-│   ├── Tên, mô tả, giá
-│   ├── Bộ chọn số lượng
-│   └── Thêm vào giỏ hàng
-├── Giỏ hàng (/cart.html)
-│   ├── Danh sách sản phẩm trong giỏ
-│   ├── Điều khiển số lượng
-│   ├── Xóa sản phẩm
-│   └── Tổng phụ / Tổng tiền
-├── Thanh toán (/checkout.html)
-│   ├── Biểu mẫu thông tin khách hàng
-│   ├── Tóm tắt đơn hàng
-│   └── Xác nhận mô phỏng
-└── Kết quả đặt hàng (/order-result.html)
-    ├── Trạng thái mô phỏng
-    ├── Mã tham chiếu
-    ├── Tóm tắt khách hàng/đơn hàng
-    └── Tiếp tục mua sắm
+|
+├── Trang chủ
+│   └── /index.html
+│       ├── #combo
+│       ├── #thuc-don
+│       ├── #gioi-thieu
+│       └── #lien-he
+│
+└── Các trang trong /pages/
+    ├── /pages/menu.html
+    │   ├── ?category=all|seafood|meat|vegetarian|spicy
+    │   └── ?search={keyword}
+    │
+    ├── /pages/product.html?productId={id}
+    │
+    ├── /pages/cart.html
+    │
+    ├── /pages/checkout.html
+    │
+    └── /pages/order-result.html?orderId={id}
 ```
 
-Trang chủ là trang đích chính và bao gồm các khu vực tiếp thị bắt buộc. Có thể sử dụng một trang Thực đơn riêng để hiển thị đầy đủ danh mục; các món nổi bật trên Trang chủ sẽ liên kết đến trang này. Chi tiết sản phẩm là một trang có thể tái sử dụng, nội dung được xác định bằng `productId`, không tạo một tệp HTML cho từng sản phẩm.
+Ví dụ URL đầy đủ theo cấu trúc GitLab Pages của dự án:
+- Trang chủ: `/index.html`
+- Thực đơn: `/pages/menu.html`
+- Chi tiết sản phẩm: `/pages/product.html?productId=seafood-tropical`
+- Giỏ hàng: `/pages/cart.html`
+- Thanh toán: `/pages/checkout.html`
+- Kết quả đặt hàng: `/pages/order-result.html?orderId={orderId}`
 
-## 3. Quy tắc điều hướng
+Các đường dẫn trên là đường dẫn tương đối với gốc website đã triển khai. Trong mã HTML, liên kết được viết tương đối theo vị trí file, ví dụ từ trang chủ dùng `./pages/menu.html`, còn từ trang nằm trong `pages/` dùng `./cart.html` hoặc `../index.html`.
 
-- Logo thương hiệu dẫn về Trang chủ.
-- Các mục điều hướng chính dẫn đến những khu vực trên Trang chủ hoặc trang Thực đơn riêng.
-- Thẻ sản phẩm dẫn đến trang Chi tiết sản phẩm động kèm `productId` hợp lệ.
-- Thao tác thêm vào giỏ hàng cập nhật trạng thái giỏ và chỉ báo số lượng trên biểu tượng giỏ hàng.
-- Chỉ báo giỏ hàng mở trang Giỏ hàng.
-- Có thể chuyển từ Giỏ hàng sang Thanh toán khi giỏ có ít nhất một sản phẩm hợp lệ.
-- Từ Thanh toán có thể quay lại Giỏ hàng mà không làm mất trạng thái giỏ hàng.
-- Sau khi thanh toán mô phỏng thành công, hệ thống chuyển đến trang Kết quả đặt hàng.
-- Trang Kết quả đặt hàng phải xử lý an toàn khi thiếu hoặc sai dữ liệu kết quả; không được tự tạo ra một đơn hàng thành công giả.
-- Giai đoạn 1 không hiển thị yêu cầu đăng nhập.
+## 3. Nội dung từng trang
 
-## 4. Luồng người dùng chính — Duyệt và mua hàng
+### 3.1. Trang chủ — `public/index.html`
 
-1. Khách truy cập mở Trang chủ.
-2. Khách truy cập xem các sản phẩm nổi bật hoặc mở trang Thực đơn.
-3. Khách truy cập lọc sản phẩm hoặc mở trang chi tiết một sản phẩm.
-4. Khách truy cập chọn số lượng và thêm sản phẩm vào Giỏ hàng.
-5. CartService cập nhật giỏ hàng; repository giỏ hàng lưu trạng thái mới.
-6. Khách truy cập có thể tiếp tục mua sắm hoặc mở Giỏ hàng.
-7. Khách truy cập kiểm tra sản phẩm, điều chỉnh số lượng hoặc xóa sản phẩm.
-8. Khách truy cập chuyển đến Thanh toán khi giỏ hàng hợp lệ và không rỗng.
+- Header và điều hướng chính.
+- Hero / khu vực nổi bật.
+- Lợi thế thương hiệu.
+- Các combo S, M, L.
+- Các sản phẩm pizza nổi bật.
+- Giới thiệu thương hiệu.
+- Biểu mẫu liên hệ gồm họ tên, email, số điện thoại và nội dung lời nhắn.
+- Footer.
 
-## 5. Luồng thanh toán
+Các liên kết Thực đơn và sản phẩm nổi bật điều hướng đến các file HTML trong `pages/`.
 
-1. Trang Thanh toán tải giỏ hàng hiện tại và hiển thị tóm tắt đơn hàng.
-2. Khách truy cập nhập họ tên, số điện thoại và địa chỉ giao hàng. Ghi chú là tùy chọn.
-3. Khách truy cập gửi biểu mẫu.
-4. Ứng dụng kiểm tra dữ liệu khách hàng và nội dung giỏ hàng.
-5. Nếu dữ liệu không hợp lệ, hệ thống hiển thị lỗi ngay tại trường tương ứng và giữ lại các giá trị đã nhập.
-6. Nếu dữ liệu hợp lệ, OrderService tạo một kết quả mô phỏng cục bộ với mã tham chiếu duy nhất.
-7. Kết quả mô phỏng được lưu tách biệt với dữ liệu giỏ hàng để trang Kết quả đặt hàng có thể hiển thị sau khi điều hướng hoặc tải lại.
-8. Giỏ hàng chỉ được xóa sau khi tạo kết quả mô phỏng thành công.
-9. Khách truy cập được chuyển đến trang Kết quả đặt hàng.
-10. Trang kết quả phải ghi rõ đây là bản mô phỏng; không có đơn hàng thật nào được gửi và không có khoản thanh toán nào được thực hiện.
+### 3.2. Thực đơn — `public/pages/menu.html`
 
-## 6. Luồng liên hệ
+- Danh sách sản phẩm.
+- Lọc theo danh mục.
+- Tìm kiếm theo tên sản phẩm.
+- Sắp xếp sản phẩm.
+- Thêm sản phẩm vào giỏ hàng.
+- Mở trang chi tiết sản phẩm.
 
-1. Khách truy cập mở khu vực Liên hệ trên Trang chủ.
-2. Khách truy cập nhập tên, email và nội dung liên hệ.
-3. Hệ thống thực hiện kiểm tra dữ liệu phía trình duyệt.
-4. Giá trị không hợp lệ sẽ tạo thông báo lỗi ngay tại trường tương ứng và giữ lại nội dung đã nhập.
-5. Dữ liệu hợp lệ hiển thị thông báo tiếp nhận mô phỏng rõ ràng. Trong Giai đoạn 1, hệ thống không gửi email hoặc lưu nội dung liên hệ lên dịch vụ cloud.
+### 3.3. Chi tiết sản phẩm — `public/pages/product.html?productId={id}`
 
-## 7. Các luồng ngoại lệ và khôi phục
+- Đọc mã sản phẩm từ query string.
+- Hiển thị hình ảnh, tên, mô tả và giá.
+- Cho phép chọn số lượng.
+- Thêm sản phẩm vào giỏ hàng.
+- Hiển thị trạng thái không tìm thấy nếu mã sản phẩm không hợp lệ.
 
-| Tình huống | Hành vi mong đợi |
+### 3.4. Giỏ hàng — `public/pages/cart.html`
+
+- Hiển thị sản phẩm và số lượng.
+- Tăng/giảm số lượng.
+- Xóa sản phẩm.
+- Hiển thị tạm tính và tổng tiền.
+- Điều hướng đến trang thanh toán.
+
+### 3.5. Thanh toán — `public/pages/checkout.html`
+
+- Nhập họ tên, số điện thoại, địa chỉ giao hàng và ghi chú tùy chọn.
+- Hiển thị tóm tắt đơn hàng.
+- Kiểm tra dữ liệu trước khi tạo đơn mô phỏng.
+- Lưu đơn hàng ở phía trình duyệt và điều hướng đến trang kết quả.
+
+### 3.6. Kết quả đặt hàng — `public/pages/order-result.html?orderId={id}`
+
+- Đọc mã đơn hàng từ query string.
+- Hiển thị kết quả nếu tìm được dữ liệu đơn hàng phù hợp.
+- Hiển thị trạng thái không tìm thấy nếu thiếu hoặc sai mã.
+- Nêu rõ đây là đơn hàng mô phỏng được lưu trên trình duyệt, không phải đơn hàng thật gửi đến máy chủ.
+
+## 4. Quy tắc điều hướng
+
+- Logo thương hiệu dẫn đến `/index.html`.
+- Các mục trên header trang chủ có thể dẫn đến section tương ứng qua fragment như `#combo`, `#thuc-don`, `#gioi-thieu`, `#lien-he`.
+- Liên kết Thực đơn mở `/pages/menu.html`.
+- Thẻ sản phẩm mở `/pages/product.html?productId={id}`.
+- Bộ đếm/biểu tượng giỏ hàng mở `/pages/cart.html`.
+- Từ giỏ hàng có thể chuyển sang `/pages/checkout.html` khi có sản phẩm hợp lệ.
+- Sau khi tạo đơn mô phỏng thành công, ứng dụng chuyển đến `/pages/order-result.html?orderId={id}`.
+- Các trang con dùng liên kết tương đối quay về `../index.html` hoặc mở trang cùng cấp như `./menu.html`, `./cart.html`.
+- Giai đoạn 1 không yêu cầu đăng nhập.
+
+## 5. Luồng duyệt và mua hàng
+
+1. Khách truy cập mở `index.html`.
+2. Khách xem sản phẩm nổi bật hoặc mở `pages/menu.html`.
+3. Khách lọc, tìm kiếm hoặc sắp xếp danh sách sản phẩm.
+4. Khách mở trang chi tiết sản phẩm với `productId` hợp lệ.
+5. Khách chọn số lượng và thêm sản phẩm vào giỏ.
+6. CartService kiểm tra thao tác và CartRepository lưu trạng thái giỏ trong LocalStorage.
+7. Khách mở giỏ hàng để kiểm tra, điều chỉnh số lượng hoặc xóa sản phẩm.
+8. Khách chuyển đến trang thanh toán khi giỏ hàng có sản phẩm hợp lệ.
+
+## 6. Luồng thanh toán mô phỏng
+
+1. Trang checkout tải giỏ hàng và hiển thị tóm tắt.
+2. Khách nhập họ tên, số điện thoại, địa chỉ giao hàng; ghi chú là tùy chọn.
+3. Khách gửi biểu mẫu.
+4. Trang và OrderService kiểm tra dữ liệu khách hàng, giỏ hàng và sản phẩm.
+5. Nếu dữ liệu không hợp lệ, trang hiển thị thông báo và không tạo đơn hàng.
+6. Nếu dữ liệu hợp lệ, OrderService tạo snapshot đơn hàng với mã định danh.
+7. OrderRepository lưu đơn hàng mô phỏng trong LocalStorage.
+8. Sau khi lưu đơn thành công, ứng dụng yêu cầu xóa giỏ hàng.
+9. Ứng dụng điều hướng đến `order-result.html?orderId={id}`.
+10. Trang kết quả đọc dữ liệu đơn hàng và hiển thị thông tin phù hợp; nội dung xác nhận rõ đây là mô phỏng trên trình duyệt.
+
+## 7. Luồng liên hệ
+
+1. Khách truy cập đến section Liên hệ trên trang chủ.
+2. Khách nhập họ tên, email, số điện thoại và nội dung lời nhắn.
+3. JavaScript kiểm tra các trường bắt buộc, định dạng email, số điện thoại và độ dài nội dung.
+4. Nếu dữ liệu không hợp lệ, thông báo lỗi xuất hiện tại trường tương ứng.
+5. Nếu dữ liệu hợp lệ, trang hiển thị thông báo thử nghiệm và reset biểu mẫu. Trong Giai đoạn 1, nội dung không được gửi email hoặc lưu lên máy chủ.
+
+## 8. Các tình huống ngoại lệ cần xử lý
+
+| Tình huống | Hành vi |
 |---|---|
-| Giỏ hàng rỗng | Ngăn chuyển sang Thanh toán và cung cấp đường dẫn quay lại Thực đơn. |
-| `productId` không hợp lệ hoặc bị thiếu | Hiển thị trạng thái không tìm thấy sản phẩm và liên kết đến Thực đơn. |
-| Số lượng không hợp lệ | Từ chối thao tác; số lượng phải là số nguyên dương. |
-| Thêm lại sản phẩm đã có | Tăng số lượng của dòng sản phẩm hiện có thay vì tạo dòng trùng lặp. |
-| Dữ liệu thanh toán không hợp lệ | Hiển thị lỗi tại từng trường; giữ nội dung đã nhập và giỏ hàng. |
-| Dữ liệu LocalStorage sai định dạng | Khôi phục an toàn; không làm trang bị lỗi. |
-| Không thể sử dụng bộ nhớ | Hiển thị thông báo có thể khắc phục hoặc duy trì trạng thái trong bộ nhớ cho phiên hiện tại. |
-| Gửi biểu mẫu nhiều lần | Vô hiệu hóa thao tác gửi trong khi xử lý và ngăn tạo nhiều kết quả mô phỏng từ cùng một lần gửi. |
-| Truy cập trực tiếp trang Kết quả đặt hàng | Hiển thị trạng thái không có kết quả nếu không tồn tại kết quả mô phỏng hợp lệ. |
-| Tải lại trình duyệt | Khôi phục giỏ hàng; khôi phục kết quả mô phỏng gần nhất nếu có. |
+| Giỏ hàng rỗng | Không tạo đơn; hướng dẫn khách quay lại thực đơn. |
+| `productId` thiếu hoặc không hợp lệ | Hiển thị trạng thái không tìm thấy sản phẩm và liên kết về thực đơn. |
+| Số lượng không hợp lệ | Từ chối thao tác; số lượng phải là số nguyên trong giới hạn cho phép. |
+| Thêm lại sản phẩm đã có | Tăng số lượng của sản phẩm hiện tại nếu không vượt giới hạn. |
+| Dữ liệu checkout không hợp lệ | Hiển thị lỗi, không tạo đơn hàng. |
+| LocalStorage sai định dạng hoặc không khả dụng | Repository xử lý an toàn; giao diện không được khẳng định đã lưu thành công khi thao tác lưu thất bại. |
+| Truy cập trang kết quả không có mã đơn hợp lệ | Hiển thị trạng thái không tìm thấy, không giả lập thành công. |
+| Tải lại trang | Giỏ hàng và đơn hàng mô phỏng được khôi phục từ dữ liệu lưu trong trình duyệt nếu storage còn khả dụng. |
 
-## 8. Ranh giới giữa Giai đoạn 1 và Giai đoạn 2
+## 9. Ranh giới Giai đoạn 1 và Giai đoạn 2
 
-Giai đoạn 1 bao gồm duyệt danh mục, xem chi tiết sản phẩm, giỏ hàng, lưu trữ bằng LocalStorage, mô phỏng biểu mẫu liên hệ và thanh toán mô phỏng. Xác thực, cơ sở dữ liệu cloud, lưu trữ hình ảnh cloud, gửi đơn hàng thật, thanh toán và quản trị được chuyển sang Giai đoạn 2.
+**Giai đoạn 1:** website tĩnh, danh mục sản phẩm phía frontend, lọc/tìm kiếm/sắp xếp, chi tiết sản phẩm, giỏ hàng, LocalStorage, kiểm tra biểu mẫu liên hệ và tạo đơn hàng mô phỏng.
 
-## 9. Tiêu chí nghiệm thu
+**Giai đoạn 2 (định hướng):** backend/API hoặc Supabase, cơ sở dữ liệu tập trung, xác thực nếu cần, gửi đơn hàng thật, thanh toán, quản trị và lưu trữ cloud. Những nội dung này chưa được xem là chức năng đã triển khai.
 
-- Tất cả các trang và khu vực chính của Trang chủ đều được thể hiện trong sơ đồ trang.
-- Khách truy cập có thể điều hướng từ Trang chủ đến Chi tiết sản phẩm, Giỏ hàng, Thanh toán và Kết quả đặt hàng.
-- Chi tiết sản phẩm được xác định bằng `productId`.
-- Thanh toán không yêu cầu xác thực.
-- Trạng thái giỏ hàng được duy trì qua điều hướng trang và tải lại trình duyệt thông qua lớp repository.
-- Nếu thanh toán thất bại, giỏ hàng không bị xóa.
-- Thanh toán thành công chỉ tạo kết quả mô phỏng cục bộ và công khai rõ trạng thái mô phỏng đó.
-- Truy cập trực tiếp hoặc với dữ liệu không hợp lệ vào trang Kết quả đặt hàng không được khẳng định rằng một đơn hàng thật đã tồn tại.
+## 10. Tiêu chí nghiệm thu
+
+- Các đường dẫn trong tài liệu khớp với các file HTML thực tế trong `public/`.
+- Khách có thể đi từ trang chủ đến thực đơn, chi tiết sản phẩm, giỏ hàng, checkout và trang kết quả.
+- Chi tiết sản phẩm được xác định bằng `productId`; trang kết quả được xác định bằng `orderId`.
+- Giỏ hàng được duy trì qua điều hướng và tải lại trang khi LocalStorage hoạt động.
+- Checkout không tạo đơn khi dữ liệu không hợp lệ hoặc giỏ hàng rỗng.
+- Kết quả chỉ được hiển thị khi tìm thấy dữ liệu đơn hàng phù hợp.
+- Website thông báo rõ chức năng đặt hàng và liên hệ trong Giai đoạn 1 chỉ là mô phỏng phía trình duyệt.
