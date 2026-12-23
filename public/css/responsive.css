@@ -8,7 +8,7 @@
 .primary-navigation.is-open{display:flex;flex-direction:column}.nav-link{padding:12px 4px}.nav-link.is-active::after{right:auto;width:32px}
 .header-cart{padding:9px 10px;font-size:0;gap:5px}.header-cart>span:first-child{font-size:15px}
 .hero-section{padding-top:52px}.hero-grid{min-height:0;grid-template-columns:1fr;gap:4px}.hero-content{padding-bottom:0}.hero-content h1{margin-block:16px;font-size:clamp(40px,11vw,58px)}.hero-description{font-size:14px}
-.hero-art{min-height:300px;margin-top:4px}.hero-art-ring{width:min(72%,290px)}.hero-pizza{width:min(58%,235px);border-width:8px;font-size:clamp(120px,35vw,170px)}
+.hero-art{min-height:300px;margin-top:4px}.hero-art-ring{width:min(72%,290px)}.hero-pizza{width:min(90%,400px);aspect-ratio:4/3}
 .hero-note-top{top:25px;right:3%}.hero-note-bottom{bottom:22px;left:4%}.hero-spark-one{top:42px;left:10%}.hero-bottom{font-size:8px}
 .section-heading{align-items:flex-start;flex-direction:column;gap:16px}.menu-preview-grid,.combo-grid{grid-template-columns:1fr;gap:18px}.preview-visual{min-height:205px}.combo-card-visual{min-height:135px}.combo-card-body p{min-height:0}
 .category-links{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}.category-link{flex:0 0 auto}
