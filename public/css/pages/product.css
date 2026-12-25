@@ -42,7 +42,9 @@
 .product-not-found>span{font-size:58px}
 .product-not-found h1{margin:14px 0 8px;font-size:clamp(25px,4vw,36px)}
 .product-not-found p{margin:0 0 22px;color:var(--color-text-secondary);font-size:13px}
-@media(max-width:900px){.product-detail{gap:34px}.product-visual{min-height:360px}.related-grid{gap:16px}}
-@media(max-width:760px){.product-page{padding-bottom:60px}.product-breadcrumb{padding:18px 0}.product-detail{grid-template-columns:1fr;gap:28px;padding:8px 0 55px}.product-visual{min-height:0;width:100%;max-height:430px;aspect-ratio:1.15/1}.product-information{max-width:none}.product-information h1{font-size:32px}.product-price{font-size:25px}.product-add-button{width:100%}.related-grid{grid-template-columns:1fr}.related-card{display:grid;grid-template-columns:120px 1fr}.related-card-visual{aspect-ratio:1}.related-card-body{display:flex;flex-direction:column;justify-content:center}.related-card h3{font-size:13px}}
+/* Tablet and smaller desktop layouts: below 1200px. */
+@media (max-width: 1199px){.product-detail{gap:34px}.product-visual{min-height:360px}.related-grid{gap:16px}}
+/* Mobile layout: below the 768px tablet breakpoint. */
+@media (max-width: 767px){.product-page{padding-bottom:60px}.product-breadcrumb{padding:18px 0}.product-detail{grid-template-columns:1fr;gap:28px;padding:8px 0 55px}.product-visual{min-height:0;width:100%;max-height:430px;aspect-ratio:1.15/1}.product-information{max-width:none}.product-information h1{font-size:32px}.product-price{font-size:25px}.product-add-button{width:100%}.related-grid{grid-template-columns:1fr}.related-card{display:grid;grid-template-columns:120px 1fr}.related-card-visual{aspect-ratio:1}.related-card-body{display:flex;flex-direction:column;justify-content:center}.related-card h3{font-size:13px}}
 @media(max-width:420px){.product-visual{aspect-ratio:1/1}.product-information h1{font-size:28px}.product-quantity{justify-content:space-between}.related-card{grid-template-columns:104px 1fr}}
 @media(prefers-reduced-motion:reduce){.related-card{transition:none}}
