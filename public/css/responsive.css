@@ -1,7 +1,9 @@
-@media(max-width:980px){
+/* Tablet and smaller desktop layouts: below 1200px. */
+@media (max-width: 1199px){
 .primary-navigation{gap:16px}.header-inner{gap:16px}.benefits-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}.footer-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:45px}.contact-grid{gap:36px}.combo-grid{gap:14px}.combo-card-body{padding:18px}
 }
-@media(max-width:760px){
+/* Mobile layout: below the 768px tablet breakpoint. */
+@media (max-width: 767px){
 :root{--header-height:70px}.container{width:min(100% - 36px,var(--container-width))}.section-space{padding-block:64px}.header-inner{position:relative}
 .menu-toggle{display:grid;width:42px;height:42px;place-items:center;margin-left:auto;color:var(--color-text-primary);background:#fff;border:1px solid var(--color-border);border-radius:10px}
 .primary-navigation{position:absolute;top:calc(100% + 1px);right:-18px;left:-18px;display:none;align-items:stretch;gap:0;padding:10px 18px 16px;background:#fff;border-bottom:1px solid var(--color-border);box-shadow:0 14px 20px rgba(0,0,0,.06)}
@@ -16,4 +18,15 @@
 .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.footer-bottom{flex-direction:column;gap:6px}
 }
 @media(max-width:420px){.brand-name{font-size:15px}.brand-mark{width:34px;height:34px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.benefits-grid{grid-template-columns:1fr;gap:20px}.preview-card-content{padding:16px}.footer-grid{grid-template-columns:1fr}}
+/* Mobile refinement: 576px and below. */
+@media (max-width: 575px) {
+.container { width: min(100% - 32px, var(--container-width)); }
+.section-space { padding-block: 56px; }
+}
+
+/* Desktop layout: 1200px and above. */
+@media (min-width: 1200px) {
+.container { width: min(var(--container-width), calc(100% - 64px)); }
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
