@@ -17,16 +17,12 @@
 .about-grid,.contact-grid{grid-template-columns:1fr;gap:38px}.about-mark{width:min(100%,300px);min-height:220px;margin-inline:auto}.about-mark span{font-size:110px}.contact-form{padding:22px}
 .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.footer-bottom{flex-direction:column;gap:6px}
 }
-@media(max-width:420px){.brand-name{font-size:15px}.brand-mark{width:34px;height:34px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.benefits-grid{grid-template-columns:1fr;gap:20px}.preview-card-content{padding:16px}.footer-grid{grid-template-columns:1fr}}
 /* Mobile refinement: 576px and below. */
 @media (max-width: 575px) {
 .container { width: min(100% - 32px, var(--container-width)); }
 .section-space { padding-block: 56px; }
 }
 
-/* Desktop layout: 1200px and above. */
-@media (min-width: 1200px) {
-.container { width: min(var(--container-width), calc(100% - 64px)); }
-}
+@media(max-width:420px){.brand-name{font-size:15px}.brand-mark{width:34px;height:34px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.benefits-grid{grid-template-columns:1fr;gap:20px}.preview-card-content{padding:16px}.footer-grid{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
