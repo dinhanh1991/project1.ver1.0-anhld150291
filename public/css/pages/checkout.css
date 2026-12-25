@@ -226,7 +226,8 @@
    RESPONSIVE
 ======================================== */
 
-@media (max-width: 900px) {
+/* Tablet and smaller desktop layouts: below 1200px. */
+@media (max-width: 1199px) {
     .checkout-layout {
         grid-template-columns: minmax(0, 1fr) 320px;
         gap: 18px;
@@ -238,7 +239,8 @@
     }
 }
 
-@media (max-width: 760px) {
+/* Mobile layout: below the 768px tablet breakpoint. */
+@media (max-width: 767px) {
     .checkout-breadcrumb {
         padding: 18px 0;
     }
