@@ -143,7 +143,8 @@
     font-size: 12px;
 }
 
-@media (max-width: 760px) {
+/* Mobile layout: below the 768px tablet breakpoint. */
+@media (max-width: 767px) {
     .cart-breadcrumb {
         padding: 18px 0;
     }
