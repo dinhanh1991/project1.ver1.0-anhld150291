@@ -96,7 +96,8 @@
 
 /* Responsive */
 
-@media (max-width: 760px) {
+/* Mobile layout: below the 768px tablet breakpoint. */
+@media (max-width: 767px) {
     .order-result-page {
         min-height: 0;
         padding-block: var(--space-6);
